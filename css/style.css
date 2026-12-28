@@ -465,11 +465,16 @@ article.project-row:nth-of-type(even) .screenshot {
   margin-block: 14px;
 }
 
+.project-links {
+  justify-content: center;
+  margin-top: clamp(52px, 8vw, 104px);
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(28px, 4.5vw, 60px) clamp(20px, 4.5vw, 64px);
-  margin-top: clamp(52px, 8vw, 104px);
+  margin-top: clamp(44px, 6vw, 72px);
 }
 
 .project-grid h3 {
