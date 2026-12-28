@@ -1,0 +1,465 @@
+.wizard {
+  --wizard-skin: #ffcf80;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 8;
+  width: clamp(78px, 9.5vw, 116px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  pointer-events: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+
+.wizard.is-held {
+  cursor: grabbing;
+}
+
+.wizard .drawing {
+  width: 100%;
+  height: auto;
+}
+
+.wizard-figure * {
+  pointer-events: visiblePainted;
+}
+
+.wizard .parachute *,
+.wizard .broom * {
+  pointer-events: none;
+}
+
+.wizard .line {
+  stroke-width: 4;
+}
+
+.wizard .line-thin {
+  stroke-width: 2.9;
+}
+
+.wizard .line-tiny {
+  stroke-width: 2;
+}
+
+.wizard .halo {
+  stroke-width: 15;
+}
+
+.outlined {
+  fill: var(--background);
+  stroke: var(--line);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.outlined.line-thin {
+  fill: var(--background);
+}
+
+.wizard .amber {
+  fill: var(--lens);
+}
+
+.wizard .wizard-skin {
+  fill: var(--wizard-skin);
+}
+
+.wizard-cheek {
+  fill: var(--line);
+  opacity: 0.2;
+}
+
+.eye-shine {
+  fill: #ffffff;
+}
+
+.hat-shine {
+  fill: none;
+  stroke: var(--fill);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.owl-feet {
+  stroke: var(--lens);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.tube,
+.tube-inside {
+  fill: none;
+  stroke: var(--line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tube-inside {
+  stroke: var(--fill);
+}
+
+.tube.tube-arm {
+  stroke-width: 17;
+}
+
+.tube-inside.tube-arm {
+  stroke: var(--wizard-skin);
+  stroke-width: 9;
+}
+
+.tube.tube-wand {
+  stroke-width: 7;
+}
+
+.tube-inside.tube-wand {
+  stroke-width: 1.8;
+}
+
+.tube.tube-broom {
+  stroke-width: 12;
+}
+
+.tube-inside.tube-broom {
+  stroke-width: 4.5;
+}
+
+.wizard-figure {
+  transform-origin: 83px 120px;
+  transition: transform 0.22s ease-in, opacity 0.22s;
+}
+
+.wizard-body {
+  transform-origin: 83px 150px;
+  animation: wizard-breathe 2.4s ease-in-out infinite alternate;
+}
+
+.cape {
+  transform-origin: 83px 84px;
+  animation: cape-wave 2.2s ease-in-out infinite alternate;
+}
+
+.hat {
+  transform-origin: 83px 78px;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.wand {
+  transform-origin: 44px 104px;
+}
+
+.wand-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glow 1.3s ease-in-out infinite alternate;
+}
+
+.eyes-open,
+.owl-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.4s infinite;
+}
+
+.owl-eyes {
+  animation-duration: 6.1s;
+}
+
+.eyes-happy,
+.eyes-sleepy,
+.owl-wing,
+.snore,
+.parachute,
+.broom {
+  opacity: 0;
+}
+
+.owl-wing {
+  transform-box: fill-box;
+}
+
+.owl-wing-left {
+  transform-origin: 100% 60%;
+}
+
+.owl-wing-right {
+  transform-origin: 0 60%;
+}
+
+.snore text {
+  fill: var(--line);
+  font: italic 22px var(--serif);
+}
+
+.is-walk .wizard-body {
+  animation: wizard-rock 0.16s ease-in-out infinite alternate;
+}
+
+.is-walk .wizard-leg,
+.is-held .wizard-leg,
+.is-parachute .wizard-leg {
+  animation: wizard-step 0.16s ease-in-out infinite alternate;
+}
+
+.is-held .wizard-leg,
+.is-parachute .wizard-leg {
+  animation-duration: 0.3s;
+}
+
+.wizard .wizard-leg:nth-of-type(even) {
+  animation-direction: alternate-reverse;
+}
+
+.is-broom .wizard-leg {
+  animation: wizard-kick 0.7s ease-in-out infinite alternate;
+}
+
+.is-walk .cape,
+.is-held .cape,
+.is-parachute .cape,
+.is-broom .cape {
+  animation-duration: 0.3s;
+}
+
+.is-sleep .hat {
+  transform: translateY(11px) rotate(-3deg);
+}
+
+.is-sleep .eyes-open,
+.is-casting .eyes-open {
+  opacity: 0;
+  animation: none;
+}
+
+.is-sleep .eyes-sleepy,
+.is-sleep .snore,
+.is-casting:not(.is-sleep) .eyes-happy {
+  opacity: 1;
+}
+
+.is-sleep .snore text {
+  animation: snore 2.6s ease-in infinite;
+}
+
+.is-sleep .snore text:last-child {
+  animation-delay: -1.3s;
+}
+
+.is-casting .wand {
+  animation: swing-wand 0.26s ease-in-out 6 alternate;
+}
+
+.is-casting .hat {
+  transform: translateY(-7px) rotate(4deg);
+}
+
+.is-owl-flying .owl {
+  animation: owl-loop 2.9s ease-in-out both;
+}
+
+.is-owl-flying .owl-wing {
+  opacity: 1;
+  animation: flap 0.13s ease-in-out infinite alternate;
+}
+
+.is-teleporting .wizard-figure {
+  opacity: 0;
+  transform: scale(0.12) rotate(50deg);
+}
+
+.parachute {
+  transform: translateY(70px) scale(0.9, 0.06);
+  transform-origin: 83px -36px;
+  transition: transform 0.34s ease-in, opacity 0.3s ease-in;
+}
+
+.is-parachute .parachute {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.6s cubic-bezier(0.2, 1.7, 0.4, 1), opacity 0.12s;
+}
+
+.broom {
+  transform: translateY(16px);
+  transition: transform 0.25s, opacity 0.2s;
+}
+
+.is-broom .broom {
+  opacity: 1;
+  transform: none;
+}
+
+.is-broom .hat {
+  transform: rotate(-3deg);
+}
+
+.speech {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--line);
+  color: var(--button-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% 0;
+  transition: opacity 0.2s;
+}
+
+.is-parachute .speech {
+  bottom: calc(178% + 6px);
+}
+
+.is-talking .speech {
+  opacity: 1;
+}
+
+.sparkle {
+  position: fixed;
+  top: -8px;
+  left: -8px;
+  z-index: 9;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.sparkle svg {
+  display: block;
+  fill: currentColor;
+}
+
+@keyframes wizard-breathe {
+  to {
+    transform: scale(1.012, 0.978);
+  }
+}
+
+@keyframes wizard-rock {
+  from {
+    transform: rotate(-1.6deg);
+  }
+
+  to {
+    transform: rotate(1.6deg) translateY(-2px);
+  }
+}
+
+@keyframes wizard-step {
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes wizard-kick {
+  from {
+    transform: translateX(-2px);
+  }
+
+  to {
+    transform: translate(2px, -3px);
+  }
+}
+
+@keyframes cape-wave {
+  from {
+    transform: skewX(-2deg);
+  }
+
+  to {
+    transform: skewX(3deg);
+  }
+}
+
+@keyframes glow {
+  from {
+    transform: scale(0.9) rotate(-8deg);
+  }
+
+  to {
+    transform: scale(1.12) rotate(8deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  97.5% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes snore {
+  from {
+    opacity: 0;
+    transform: translate(8px, 14px);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-8px, -14px);
+  }
+}
+
+@keyframes swing-wand {
+  from {
+    transform: rotate(-14deg);
+  }
+
+  to {
+    transform: rotate(36deg);
+  }
+}
+
+@keyframes owl-loop {
+  14% {
+    transform: translate(30px, -34px);
+  }
+
+  32% {
+    transform: translate(22px, -112px);
+  }
+
+  50% {
+    transform: translate(-62px, -140px);
+  }
+
+  66% {
+    transform: translate(-146px, -70px);
+  }
+
+  80% {
+    transform: translate(-118px, 0);
+  }
+
+  91% {
+    transform: translate(-46px, -12px);
+  }
+}
+
+@keyframes flap {
+  from {
+    transform: scaleY(1);
+  }
+
+  to {
+    transform: scaleY(-0.7);
+  }
+}
