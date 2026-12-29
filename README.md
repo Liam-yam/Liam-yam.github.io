@@ -23,10 +23,13 @@ Portfolio: https://liam-yam.github.io
 
 ## Certifications
 
+- Network Addressing and Basic Troubleshooting, Cisco (2026)
+- Getting Started with Cisco Packet Tracer, Cisco (2026)
+- Cybersecurity, Asian Development Bank Institute (2026)
+- AI Fluency: AI Capabilities & Limitations, Anthropic (2026)
+- AI Fluency: Framework & Foundations, Anthropic (2026)
 - Introduction to IoT, Cisco (2026)
-- AWS Cloud, Amazon (2026)
-- Machine Learning Specialization, DeepLearning.AI (2026)
-- IT Support, Google (2026)
+- Lean Six Sigma White Belt, Ask Lex PH Academy (2025)
 
 ## Get in Touch
 

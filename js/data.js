@@ -25,7 +25,7 @@ const projects = [
     title: 'survAIval',
     description: 'Residents send a one-tap SOS with live location and follow their reports. Barangay officials manage every incident in one portal, in English and Tagalog.',
     tools: ['PHP', 'MySQL', 'JavaScript'],
-    image: 'survaival.jpg',
+    image: 'projects/survaival.jpg',
     link: 'https://github.com/Liam-yam/Smart-Disaster-Risk-Monitoring',
     linkText: 'View code',
     featured: true
@@ -34,7 +34,7 @@ const projects = [
     title: 'Cruise Ticketing System',
     description: 'Book a cruise in four steps and download a boarding pass. Staff manage sailings, prices and bookings from an admin panel.',
     tools: ['PHP', 'MySQL', 'JavaScript'],
-    image: 'cruise.jpg',
+    image: 'projects/cruise.jpg',
     link: 'https://github.com/Liam-yam/Cruise-Booking',
     linkText: 'View code',
     featured: true
@@ -43,7 +43,7 @@ const projects = [
     title: 'Valogall',
     description: 'Valorant gallery of agents, maps and skins, powered by a public API.',
     tools: ['Bootstrap', 'JavaScript', 'API'],
-    image: 'valogall.jpg',
+    image: 'projects/valogall.jpg',
     link: 'https://liam-yam.github.io/School_Projects/Web_Dev/MT_01/',
     linkText: 'View live',
     featured: false
@@ -52,7 +52,7 @@ const projects = [
     title: 'Lotus Shoe Store',
     description: 'A shoe store page built with JavaScript.',
     tools: ['Bootstrap', 'JavaScript'],
-    image: 'lotus.webp',
+    image: 'projects/lotus.webp',
     link: 'https://liam-yam.github.io/School_Projects/Web_Dev/ATY_02/',
     linkText: 'View live',
     featured: false
@@ -61,7 +61,7 @@ const projects = [
     title: 'My Daily Overview',
     description: 'Bento-style dashboard with a clock, music player and weather.',
     tools: ['HTML', 'Bootstrap'],
-    image: 'bento.jpg',
+    image: 'projects/bento.jpg',
     link: 'https://liam-yam.github.io/School_Projects/Web_Dev/ATY_01/',
     linkText: 'View live',
     featured: false
@@ -70,7 +70,7 @@ const projects = [
     title: 'Web Portfolio',
     description: 'Personal developer portfolio with an animated portrait and a wizard pet.',
     tools: ['HTML', 'CSS', 'JavaScript'],
-    image: 'portfolio.jpg',
+    image: 'projects/portfolio.jpg',
     link: 'https://github.com/Liam-yam/Liam-yam.github.io',
     linkText: 'View code',
     featured: false
@@ -90,11 +90,13 @@ const skills = [
 ];
 
 const certificates = [
-  { title: 'Introduction to IoT', issuer: 'Cisco Networking Academy', date: 'May 31, 2026', image: '' },
-  { title: 'AWS Cloud', issuer: 'Amazon', date: '2026', image: '' },
-  { title: 'ML Specialization', issuer: 'DeepLearning.AI', date: '2026', image: '' },
-  { title: 'IT Support', issuer: 'Google', date: '2026', image: '' },
-  { title: 'Lean Six Sigma White Belt', issuer: 'Ask Lex PH Academy', date: 'Aug 31, 2025', image: '' }
+  { title: 'Network Addressing and Basic Troubleshooting', issuer: 'Cisco Networking Academy', date: 'Oct 12, 2026', image: 'certificates/cisco-network-addressing.jpg' },
+  { title: 'Getting Started with Cisco Packet Tracer', issuer: 'Cisco Networking Academy', date: 'Oct 12, 2026', image: 'certificates/cisco-packet-tracer.jpg' },
+  { title: 'Cybersecurity', issuer: 'Asian Development Bank Institute', date: 'Oct 6, 2026', image: 'certificates/adbi-cybersecurity.jpg' },
+  { title: 'AI Fluency: AI Capabilities & Limitations', issuer: 'Anthropic', date: 'Jul 2026', image: 'certificates/ai-capabilities-limitations.jpg' },
+  { title: 'AI Fluency: Framework & Foundations', issuer: 'Anthropic', date: 'Jul 2026', image: 'certificates/ai-fluency-framework.jpg' },
+  { title: 'Introduction to IoT', issuer: 'Cisco Networking Academy', date: 'May 31, 2026', image: 'certificates/cisco-iot.jpg' },
+  { title: 'Lean Six Sigma White Belt', issuer: 'Ask Lex PH Academy', date: 'Aug 31, 2025', image: 'certificates/lean-six-sigma-white-belt.jpg' }
 ];
 
 const events = [
