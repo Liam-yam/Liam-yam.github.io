@@ -33,7 +33,7 @@ Portfolio: https://liam-yam.github.io
 
 ## Get in Touch
 
-- Email: [pliampalomo@gmail.com](mailto:pliampalomo@gmail.com)
+- Email: [palomoliamm@gmail.com](mailto:palomoliamm@gmail.com)
 - GitHub: [Liam-yam](https://github.com/Liam-yam)
 - LinkedIn: [Liam Palomo](https://www.linkedin.com/in/liam-palomo-029a48348/)
 - Instagram: [@yam_jlp](https://www.instagram.com/yam_jlp/)

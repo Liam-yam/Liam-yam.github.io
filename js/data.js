@@ -1,4 +1,4 @@
-const email = 'pliampalomo@gmail.com';
+const email = 'palomoliamm@gmail.com';
 
 const pages = [
   { name: 'home', label: 'Home', note: 'Back to the start.', inMenu: true },
