@@ -170,12 +170,9 @@ function drawNose() {
 
 function drawGlasses() {
   return `
-    <g class="shades">${drawLenses()}</g>
+    <g class="lenses">${drawLenses()}</g>
     <g class="flesh" id="portraitEyes">${drawPortraitEyes()}</g>
-    <g class="shades">
-      ${drawLines(lensShapes, 'line line-frame')}
-      ${drawLines(['M339 314C346 305 356 305 363 314'], 'line line-frame')}
-    </g>
+    ${drawFlesh(drawLines([...lensShapes, 'M339 314C346 305 356 305 363 314'], 'line line-frame'))}
   `;
 }
 
@@ -198,8 +195,8 @@ function drawPortrait() {
         ${drawFlesh(drawFace())}
         ${drawLayer(13, 8, drawFlesh(drawMouth()))}
         ${drawLayer(19, 10, drawFlesh(drawNose()))}
-        <path class="line shades" id="leftGlassesArm" pathLength="1" />
-        <path class="line shades" id="rightGlassesArm" pathLength="1" />
+        <path class="line flesh" id="leftGlassesArm" pathLength="1" />
+        <path class="line flesh" id="rightGlassesArm" pathLength="1" />
         ${drawLayer(15, 8, drawGlasses())}
         ${drawLayer(14, 9, drawFlesh(drawLines(browLines, 'line line-brow')))}
         ${drawLayer(5, 3, drawHair())}

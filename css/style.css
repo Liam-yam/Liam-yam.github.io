@@ -7,7 +7,9 @@
   color-scheme: light;
 }
 
-body {
+body,
+.night .workspace,
+.night .wizard {
   --background: #eef8fc;
   --fill: #a6dbec;
   --line: #3a1fd1;
@@ -16,7 +18,9 @@ body {
   --lens: #ffb740;
 }
 
-body[data-page="work"] {
+body[data-page="work"],
+.night [data-page="work"] .workspace,
+.night [data-page="work"] .wizard {
   --background: #eef6f6;
   --fill: #a8d8d4;
   --line: #0c6170;
@@ -24,7 +28,9 @@ body[data-page="work"] {
   --soft-ink: #3c5c63;
 }
 
-body[data-page="about"] {
+body[data-page="about"],
+.night [data-page="about"] .workspace,
+.night [data-page="about"] .wizard {
   --background: #f5f2fb;
   --fill: #d3c5ef;
   --line: #5b3fa0;
@@ -32,7 +38,9 @@ body[data-page="about"] {
   --soft-ink: #574b78;
 }
 
-body[data-page="credentialed"] {
+body[data-page="credentialed"],
+.night [data-page="credentialed"] .workspace,
+.night [data-page="credentialed"] .wizard {
   --background: #f2f7ec;
   --fill: #c0dfa8;
   --line: #35682a;
@@ -40,7 +48,9 @@ body[data-page="credentialed"] {
   --soft-ink: #4b5f42;
 }
 
-body[data-page="hire"] {
+body[data-page="hire"],
+.night [data-page="hire"] .workspace,
+.night [data-page="hire"] .wizard {
   --background: #fff7ea;
   --fill: #ffdca0;
   --line: #8a4300;

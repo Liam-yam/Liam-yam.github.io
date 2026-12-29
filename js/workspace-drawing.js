@@ -94,26 +94,24 @@ function drawWorkerHead() {
   return `
     <g id="workerHead">
       <g class="worker-head" transform="translate(151 -4) scale(0.24)">
-        <g class="flesh">
         <path class="skin" d="M238 306C206 296 192 318 194 342C196 376 220 400 246 396ZM464 306C496 296 510 318 508 342C506 376 482 400 456 396Z" />
         ${drawLines(['M236 312C206 298 192 318 194 342C196 376 220 400 244 396', 'M466 312C496 298 510 318 508 342C506 376 482 400 458 396'])}
         <path class="skin" d="M238 318C232 210 280 150 352 150C424 150 472 210 466 318Z" />
         <path class="skin" d="${faceShape}" />
         <path class="fill" d="M474 356C466 410 440 462 402 484C370 500 336 498 312 484C334 516 420 520 446 466C462 430 470 390 474 356Z" />
         ${drawLines(['M236 300C232 356 240 408 262 442C290 486 324 508 351 508C378 508 412 486 440 442C462 408 470 356 466 300'])}
-        <g class="shades">${lenses}</g>
+        ${lenses}
         <g id="workerEyes">${eyes}</g>
         <g class="worker-eyes-closed">${closedEyes}</g>
-        <g class="shades">${drawLines([...lensShapes, 'M339 312C346 303 356 303 363 312'])}</g>
-        ${drawLines(['M340 392Q352 402 364 392'])}
+        ${drawLines(lensShapes)}
+        ${drawLines(['M339 312C346 303 356 303 363 312', 'M340 392Q352 402 364 392'])}
         ${drawLines(['M262 268C280 257 304 257 324 264', 'M440 268C422 257 398 257 378 264'], 'line line-brow')}
         <path class="mustache" d="M306 420C318 406 338 400 352 407C366 400 386 406 398 420C382 415 366 414 352 416C338 414 322 415 306 420Z" />
         <path class="solid" d="M302 432Q352 446 402 432Q388 480 352 480Q316 480 302 432Z" />
-        <path class="teeth" d="M318 440Q352 449 386 440L382 450Q352 458 322 450Z" />
+        <path class="skin" d="M318 440Q352 449 386 440L382 450Q352 458 322 450Z" />
         <ellipse class="worker-cheek" cx="272" cy="408" rx="20" ry="12" />
         <ellipse class="worker-cheek" cx="432" cy="408" rx="20" ry="12" />
-        </g>
-        <path class="solid worker-hair" d="${workspaceHair}" />
+        <path class="solid" d="${workspaceHair}" />
         <path class="hair-shine" d="M254 210C268 172 294 150 322 144M392 138C424 142 448 164 460 190" />
         <path class="headband" d="M206 300C184 110 300 62 352 62C404 62 520 110 498 300" />
         <rect class="outlined-amber" x="178" y="284" width="46" height="104" rx="22" />
@@ -125,10 +123,8 @@ function drawWorkerHead() {
 
 function drawWorkerBody() {
   return `
-    <g class="flesh">
-      <path class="skin" d="M220 108V126C226 138 246 138 252 126V108Z" />
-      <path class="line" d="M220 112V126M252 112V126" />
-    </g>
+    <path class="skin" d="M220 108V126C226 138 246 138 252 126V108Z" />
+    <path class="line" d="M220 112V126M252 112V126" />
     <g class="worker-body">
       <path class="skin" d="M216 124C178 130 158 146 154 186H318C314 146 294 130 256 124C248 140 224 140 216 124Z" />
       <path class="fill" transform="translate(6 5)" d="M216 124C178 130 158 146 154 186H312C308 146 288 130 250 124C242 140 224 140 216 124Z" />
@@ -179,29 +175,30 @@ function drawMug() {
       <path class="steam" d="M-5 -20C-9 -26 -1 -30 -5 -37M5 -20C1 -26 9 -30 5 -37" />
       <path class="line" d="M10 -11H15Q20 -11 20 -5Q20 1 14 1H9" />
       <path class="outlined-amber" d="M-11 -15H11V5Q11 9 7 9H-7Q-11 9 -11 5Z" />
-      <rect class="outlined hand flesh" x="-15" y="-9" width="14" height="13" rx="6" />
+      <rect class="outlined hand" x="-15" y="-9" width="14" height="13" rx="6" />
     </g>
   `;
 }
 
 function drawFloatingWork() {
   return `
-    <g class="floating-work">
-      <text x="126" y="112">&lt;/&gt;</text>
-      <text x="140" y="112">{ }</text>
-      <path d="M128 104L135 111L148 95" />
-    </g>
-    <g class="floating-music">
-      <path d="M322 92V72L338 68V88" /><circle cx="318" cy="92" r="4.5" /><circle cx="334" cy="88" r="4.5" />
-      <path d="M346 98V80Q352 82 354 88" /><circle cx="342" cy="98" r="4.5" />
-    </g>
+    <svg class="drawing workspace-floats" viewBox="0 0 510 300" aria-hidden="true">
+      <g class="floating-work">
+        <text x="126" y="112">&lt;/&gt;</text>
+        <text x="140" y="112">{ }</text>
+        <path d="M128 104L135 111L148 95" />
+      </g>
+      <g class="floating-music">
+        <path d="M322 92V72L338 68V88" /><circle cx="318" cy="92" r="4.5" /><circle cx="334" cy="88" r="4.5" />
+        <path d="M346 98V80Q352 82 354 88" /><circle cx="342" cy="98" r="4.5" />
+      </g>
+    </svg>
   `;
 }
 
 function drawWorker() {
   return `
     <svg class="drawing workspace-desk" viewBox="0 0 510 300" aria-hidden="true">
-      ${drawFloatingWork()}
       ${drawWorkerBody()}
       ${drawWorkerHead()}
       ${drawDesk()}
@@ -219,6 +216,7 @@ function drawWorkspace() {
   return `
     ${drawRack()}
     <div class="workspace-cable"><span></span><span></span><span></span></div>
+    ${drawFloatingWork()}
     ${drawWorker()}
     <div class="workspace-ledge workspace-floor"></div>
   `;

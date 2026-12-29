@@ -1,5 +1,6 @@
 .workspace {
   --scene-height: min(100cqh, 340px, 40cqw);
+  --loose-line: var(--line);
 
   display: none;
 }
@@ -20,7 +21,7 @@
     flex: 1;
     min-height: 0;
     margin-top: 14px;
-    border-bottom: 3px solid var(--line);
+    border-bottom: 3px solid var(--loose-line);
     container-type: size;
   }
 }
@@ -40,11 +41,25 @@
   height: var(--scene-height);
 }
 
+.night .workspace {
+  --loose-line: #b9b5ff;
+}
+
+.night .workspace .steam {
+  stroke: var(--background);
+}
+
+.night .workspace-rack,
+.night .workspace-desk {
+  filter: drop-shadow(2px 0 var(--background)) drop-shadow(-2px 0 var(--background)) drop-shadow(0 -2px var(--background));
+}
+
 .workspace-rack {
   left: 0;
 }
 
-.workspace-desk {
+.workspace-desk,
+.workspace-floats {
   right: 0;
 }
 
@@ -199,18 +214,6 @@
   stroke-width: 12;
 }
 
-.teeth {
-  fill: var(--background);
-}
-
-.night .teeth {
-  fill: #ffffff;
-}
-
-.night .worker-hair {
-  fill: var(--background);
-}
-
 .worker-cheek {
   fill: var(--lens);
   opacity: 0.55;
@@ -262,21 +265,21 @@
 }
 
 .floating-work text {
-  fill: var(--line);
+  fill: var(--loose-line);
   font: 600 19px var(--sans);
 }
 
 .floating-work path,
 .floating-music path {
   fill: none;
-  stroke: var(--line);
+  stroke: var(--loose-line);
   stroke-width: 3.2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .floating-music circle {
-  fill: var(--line);
+  fill: var(--loose-line);
 }
 
 .floating-work > * {
@@ -318,7 +321,7 @@
   left: calc(var(--scene-height) * 0.59);
   height: 4px;
   border-radius: 2px;
-  background: var(--line);
+  background: var(--loose-line);
 }
 
 .workspace-cable span {

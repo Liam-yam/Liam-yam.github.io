@@ -16,6 +16,10 @@
   will-change: transform;
 }
 
+.night .wizard {
+  --button-text: #ffffff;
+}
+
 .wizard.is-held {
   cursor: grabbing;
 }
