@@ -2,6 +2,7 @@ const walkSpeed = 70;
 const napChance = 0.08;
 const strollChance = 0.4;
 const teleportChance = 0.25;
+const popInChance = 0.7;
 const leapHeight = 200;
 const leapWidth = 260;
 const dragDistance = 6;
@@ -130,7 +131,7 @@ function dropWizard() {
 
   const height = getSurface(getLedgeBelow()).y - wizard.y;
   const isUpperHalf = getWizardCenter().y < window.innerHeight / 2;
-  if (isUpperHalf && height > 90) {
+  if (isUpperHalf && height > 90 && !isWizardAtWork()) {
     startBroomRide();
   } else {
     startFall();
@@ -276,7 +277,7 @@ function startTrip(stop, now) {
     startFlight('leap', { ...details, duration: limit(0.45 + distance / 520, 0.55, 1.1), arc: 34 + distance * 0.18 });
   } else if (isClose && !stop.ledge) {
     startFall();
-  } else if (Math.random() < teleportChance) {
+  } else if (Math.random() < (isWizardAtWork() ? popInChance : teleportChance)) {
     teleportWizard(stop, now);
   } else {
     startFlight('trip', { ...details, duration: limit(distance / 230, 1.6, 4.2), arc: 50 });

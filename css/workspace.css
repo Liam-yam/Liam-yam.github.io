@@ -1,0 +1,406 @@
+.workspace {
+  --scene-height: min(100cqh, 340px, 40cqw);
+
+  display: none;
+}
+
+@media (min-width: 761px) and (min-height: 800px) {
+  .menu {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .menu .social-links {
+    flex: none;
+  }
+
+  .workspace {
+    position: relative;
+    display: block;
+    flex: 1;
+    min-height: 0;
+    margin-top: 14px;
+    border-bottom: 3px solid var(--line);
+    container-type: size;
+  }
+}
+
+@media (min-width: 761px) and (min-height: 800px) and (max-aspect-ratio: 3 / 5) {
+  .workspace {
+    flex: none;
+    height: 350px;
+    margin-block: 24px 20px;
+  }
+}
+
+.workspace .drawing {
+  position: absolute;
+  bottom: 0;
+  width: auto;
+  height: var(--scene-height);
+}
+
+.workspace-rack {
+  left: 0;
+}
+
+.workspace-desk {
+  right: 0;
+}
+
+.workspace .line {
+  stroke-width: 3.2;
+}
+
+.workspace .line-thin {
+  stroke-width: 2;
+}
+
+.worker-head .line {
+  stroke-width: 12;
+}
+
+.worker-head .line-brow {
+  stroke-width: 15;
+}
+
+.workspace .surface,
+.workspace .outlined,
+.workspace .outlined-amber,
+.workspace .cabinet,
+.workspace .laptop {
+  fill: var(--background);
+  stroke: var(--line);
+  stroke-width: 3.2;
+  stroke-linejoin: round;
+}
+
+.workspace .cabinet,
+.workspace .laptop {
+  fill: var(--line);
+}
+
+.workspace .surface {
+  stroke-width: 2.6;
+}
+
+.workspace .outlined-amber {
+  fill: var(--lens);
+}
+
+.worker-head .outlined-amber {
+  stroke-width: 12;
+}
+
+.workspace .leaf {
+  fill: var(--fill);
+}
+
+.workspace .hand {
+  stroke-width: 2.6;
+}
+
+.desk-stripes {
+  fill: color-mix(in srgb, var(--fill) 55%, var(--background));
+}
+
+.bay {
+  fill: var(--fill);
+  stroke: var(--line);
+  stroke-width: 1.6;
+}
+
+.battery {
+  fill: var(--lens);
+  stroke: var(--line);
+  stroke-width: 1.4;
+}
+
+.light {
+  fill: var(--lens);
+  stroke: var(--line);
+  stroke-width: 1;
+  animation: blink-light 1.5s steps(2, jump-none) infinite;
+}
+
+.light-steady {
+  animation: none;
+}
+
+.cable,
+.cable-edge {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.cable-edge {
+  stroke: var(--line);
+  stroke-width: 6;
+}
+
+.cable {
+  stroke-width: 3;
+}
+
+.cable-amber {
+  stroke: var(--lens);
+}
+
+.cable-light {
+  stroke: var(--background);
+}
+
+.headband {
+  fill: none;
+  stroke: var(--lens);
+  stroke-width: 20;
+  stroke-linecap: round;
+}
+
+.hair-shine {
+  fill: none;
+  stroke: var(--fill);
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+.laptop-mark {
+  fill: none;
+  stroke: var(--lens);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.workspace .tube-sleeve {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.workspace .tube.tube-sleeve {
+  stroke: var(--line);
+  stroke-width: 21;
+}
+
+.workspace .tube-inside.tube-sleeve {
+  stroke: var(--background);
+  stroke-width: 14.6;
+}
+
+.workspace .tube-leg {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 18;
+}
+
+.workspace .tube-inside.tube-leg {
+  stroke: var(--fill);
+  stroke-width: 12;
+}
+
+.worker-cheek {
+  fill: var(--lens);
+  opacity: 0.55;
+}
+
+.mustache {
+  fill: var(--line);
+  opacity: 0.55;
+}
+
+.worker-eyes-closed {
+  opacity: 0;
+}
+
+.is-sipping .worker-eyes-closed {
+  opacity: 1;
+}
+
+.is-sipping #workerEyes {
+  opacity: 0;
+}
+
+.worker-body {
+  transform-origin: 236px 186px;
+  animation: worker-breathe 2.8s ease-in-out infinite alternate;
+}
+
+.worker-foot {
+  transform-origin: 248px 299px;
+  animation: tap-foot 0.62s ease-in-out infinite alternate;
+}
+
+.desk-plant {
+  transform-origin: 94px 150px;
+  animation: sway 3.6s ease-in-out infinite alternate;
+}
+
+.steam {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  animation: steam 2.4s ease-in-out infinite;
+}
+
+.floating-work > *,
+.floating-music > * {
+  opacity: 0;
+}
+
+.floating-work text {
+  fill: var(--line);
+  font: 600 19px var(--sans);
+}
+
+.floating-work path,
+.floating-music path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.floating-music circle {
+  fill: var(--line);
+}
+
+.floating-work > * {
+  animation: float-up 7.5s ease-out infinite;
+}
+
+.floating-work > :nth-child(2) {
+  animation-delay: 2.5s;
+}
+
+.floating-work > :nth-child(3) {
+  animation-delay: 5s;
+}
+
+.floating-music > * {
+  animation: float-up 6s ease-out infinite 1s;
+}
+
+.floating-music > :nth-child(n + 4) {
+  animation-delay: 4s;
+}
+
+.workspace-ledge {
+  fill: transparent;
+}
+
+.workspace-floor {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+}
+
+.workspace-cable {
+  position: absolute;
+  right: calc(var(--scene-height) * 1.45);
+  bottom: 7px;
+  left: calc(var(--scene-height) * 0.59);
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.workspace-cable span {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--lens);
+  animation: send-data 5.4s linear infinite;
+}
+
+.workspace-cable span:nth-child(2) {
+  animation-delay: -1.8s;
+}
+
+.workspace-cable span:nth-child(3) {
+  animation-delay: -3.6s;
+}
+
+.wizard.is-at-work {
+  z-index: 11;
+}
+
+@keyframes blink-light {
+  to {
+    fill: var(--background);
+  }
+}
+
+@keyframes worker-breathe {
+  to {
+    transform: scale(1.012, 1.02);
+  }
+}
+
+@keyframes tap-foot {
+  to {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  45% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  12%,
+  32% {
+    opacity: 0.9;
+  }
+
+  48%,
+  100% {
+    opacity: 0;
+    transform: translateY(-52px);
+  }
+}
+
+@keyframes send-data {
+  from {
+    left: 0;
+  }
+
+  to {
+    left: calc(100% - 10px);
+  }
+}

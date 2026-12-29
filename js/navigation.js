@@ -11,6 +11,12 @@ function setMenuOpen(isOpen) {
   document.documentElement.classList.toggle('menu-open', isOpen);
   find('#main').inert = isOpen;
   find('.footer').inert = isOpen;
+
+  if (isOpen) {
+    startWorkday();
+  } else {
+    endWorkday();
+  }
 }
 
 function getCurrentPage() {

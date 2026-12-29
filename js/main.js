@@ -5,6 +5,7 @@ function animate(now) {
   lastFrame = now;
   updatePortrait(now, seconds);
   updateWizard(now, seconds);
+  updateWorkspace(now, seconds);
   requestAnimationFrame(animate);
 }
 
@@ -14,6 +15,7 @@ setUpPreview();
 setUpHireForm();
 setUpPortrait();
 setUpWizard();
+setUpWorkspace();
 setUpNavigation();
 
 if (!reduceMotion) {

@@ -45,11 +45,14 @@ function canStayOn(ledge) {
 
 function canGoTo(ledge) {
   const surface = getSurface(ledge);
-  return surface.right > surface.left && surface.y < wizardButton.offsetHeight * -0.5 && getHeadroom(surface) > 44;
+  const lowest = isWizardAtWork() ? 0 : wizardButton.offsetHeight * -0.5;
+  const ceiling = isWizardAtWork() ? find('#menuSocials').getBoundingClientRect().bottom : 44;
+  return surface.right > surface.left && surface.y < lowest && getHeadroom(surface) > ceiling;
 }
 
 function getOpenLedges() {
-  return [...document.querySelectorAll(ledgeSelector)].filter(canGoTo);
+  const selector = isWizardAtWork() ? '.workspace-ledge' : ledgeSelector;
+  return [...document.querySelectorAll(selector)].filter(canGoTo);
 }
 
 function getLedgeBelow() {
@@ -103,10 +106,13 @@ function pickSpot(ledge) {
 
 function chooseNextStop() {
   const ledges = getOpenLedges().filter((ledge) => ledge !== wizard.ledge && ledge !== wizard.lastLedge);
-  const isGoingDown = wizard.ledge && Math.random() < 0.3;
+  const isGoingDown = wizard.ledge && !isWizardAtWork() && Math.random() < 0.3;
 
   if (isGoingDown || ledges.length === 0) {
     wizard.lastLedge = null;
+    if (isWizardAtWork()) {
+      return { ledge: wizard.ledge, x: pickSpot(wizard.ledge) };
+    }
     return { ledge: null, x: wizard.ledge ? limit(wizard.x, 8, getFarthestX()) : pickSpot(null) };
   }
 
