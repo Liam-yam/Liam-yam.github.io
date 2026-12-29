@@ -11,8 +11,8 @@ const lensShines = [
 ];
 
 const portraitEyes = [
-  { x: 296, lid: 'M276 322C288 311 306 311 317 321' },
-  { x: 407, lid: 'M386 321C397 311 415 311 427 322' }
+  { x: 296, lid: 'M276 322C288 311 306 311 317 321', lowerLid: 'M281 339C290 346 304 346 312 339', white: 'M276 322C288 311 306 311 317 321C317 332 310 342 296 343C283 342 277 333 276 322Z' },
+  { x: 407, lid: 'M386 321C397 311 415 311 427 322', lowerLid: 'M391 339C400 346 414 346 422 339', white: 'M386 321C397 311 415 311 427 322C426 333 420 342 407 343C393 342 386 332 386 321Z' }
 ];
 
 const earShapes = [
@@ -74,10 +74,14 @@ function drawLayer(depthX, depthY, content) {
   return `<g data-depth-x="${depthX}" data-depth-y="${depthY}">${content}</g>`;
 }
 
+function drawFlesh(content) {
+  return `<g class="flesh">${content}</g>`;
+}
+
 function drawEars() {
   let html = '';
   for (const ear of earShapes) {
-    html += drawLayer(-7, -1, drawFills([ear.fill]) + drawLines(ear.lines));
+    html += drawLayer(-7, -1, drawFlesh(drawFills([`${ear.lines[0]}Z`], 'skin') + drawFills([ear.fill]) + drawLines(ear.lines)));
   }
   return html;
 }
@@ -102,8 +106,10 @@ function drawPortraitEyes() {
   for (const eye of portraitEyes) {
     html += `
       <g class="portrait-eye" style="transform-origin: ${eye.x}px 326px">
+        <path class="eye-white" d="${eye.white}" />
         <circle class="solid" cx="${eye.x}" cy="329" r="8.5" />
         <path class="line" pathLength="1" d="${eye.lid}" />
+        <path class="line line-thin lower-lid" d="${eye.lowerLid}" />
       </g>
     `;
   }
@@ -123,9 +129,12 @@ function drawShirt() {
 function drawNeck() {
   return `
     <path class="halo halo-thin" d="M292 460C296 510 292 544 276 566C300 600 330 618 352 626C374 618 404 600 428 566C412 544 408 510 412 460Z" />
-    <path class="fill" d="M297 482C320 512 384 516 409 482C410 498 410 512 412 526C388 552 322 552 294 524C296 510 297 496 297 482Z" />
-    ${drawLines(neckLines)}
-    <g class="portrait-breath">${drawLines(['M338 556C346 563 358 563 366 556'])}</g>
+    <g class="flesh">
+      <path class="skin" d="M291 474C294 512 290 540 274 562C296 590 322 612 352 626C382 612 408 590 430 562C414 540 410 512 413 474Z" />
+      <path class="fill" d="M297 482C320 512 384 516 409 482C410 498 410 512 412 526C388 552 322 552 294 524C296 510 297 496 297 482Z" />
+      ${drawLines(neckLines)}
+      <g class="portrait-breath">${drawLines(['M338 556C346 563 358 563 366 556'])}</g>
+    </g>
     ${drawFills(collarShapes, 'skin')}
     ${drawLines(collarShapes)}
   `;
@@ -161,10 +170,12 @@ function drawNose() {
 
 function drawGlasses() {
   return `
-    ${drawLenses()}
-    <g id="portraitEyes">${drawPortraitEyes()}</g>
-    ${drawLines(lensShapes, 'line line-frame')}
-    ${drawLines(['M339 314C346 305 356 305 363 314'], 'line line-frame')}
+    <g class="shades">${drawLenses()}</g>
+    <g class="flesh" id="portraitEyes">${drawPortraitEyes()}</g>
+    <g class="shades">
+      ${drawLines(lensShapes, 'line line-frame')}
+      ${drawLines(['M339 314C346 305 356 305 363 314'], 'line line-frame')}
+    </g>
   `;
 }
 
@@ -184,13 +195,13 @@ function drawPortrait() {
       <g id="portraitHead">
         <path class="halo" d="M236 236C230 330 238 400 262 442C290 486 324 508 351 508C378 508 412 486 440 442C464 400 472 330 466 236L484 180L352 130L218 180ZM236 318C212 296 192 308 192 338C192 372 214 404 240 396ZM466 318C490 296 510 308 510 338C510 372 488 404 462 396ZM238 316C202 286 194 236 214 194C234 140 290 104 338 118L352 130L366 114C420 102 464 134 484 180C504 224 500 286 464 316Z" />
         ${drawEars()}
-        ${drawFace()}
-        ${drawLayer(13, 8, drawMouth())}
-        ${drawLayer(19, 10, drawNose())}
-        <path class="line" id="leftGlassesArm" pathLength="1" />
-        <path class="line" id="rightGlassesArm" pathLength="1" />
+        ${drawFlesh(drawFace())}
+        ${drawLayer(13, 8, drawFlesh(drawMouth()))}
+        ${drawLayer(19, 10, drawFlesh(drawNose()))}
+        <path class="line shades" id="leftGlassesArm" pathLength="1" />
+        <path class="line shades" id="rightGlassesArm" pathLength="1" />
         ${drawLayer(15, 8, drawGlasses())}
-        ${drawLayer(14, 9, drawLines(browLines, 'line line-brow'))}
+        ${drawLayer(14, 9, drawFlesh(drawLines(browLines, 'line line-brow')))}
         ${drawLayer(5, 3, drawHair())}
       </g>
     </svg>

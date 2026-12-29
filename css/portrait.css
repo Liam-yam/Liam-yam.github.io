@@ -76,6 +76,40 @@
   opacity: 0.45;
 }
 
+.shades {
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.45s 0.15s;
+}
+
+.night .shades {
+  opacity: 0;
+  transform: translateY(-110px);
+}
+
+.night .flesh {
+  --background: #f0c49c;
+  --fill: #dca377;
+  --line: #2b1d4f;
+}
+
+.eye-white {
+  fill: #ffffff;
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+
+.night .eye-white {
+  opacity: 1;
+}
+
+.lower-lid {
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+
+.night .lower-lid {
+  opacity: 0.75;
+}
+
 .mustache-hair {
   stroke: var(--line);
   stroke-width: 2.4;
@@ -88,6 +122,12 @@
 .is-drawing .line {
   stroke-dasharray: 1;
   animation: draw-line 1.25s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+
+.is-drawing .lower-lid,
+.night .is-drawing .shades {
+  stroke-dasharray: none;
+  animation: none;
 }
 
 .is-drawing .fill {

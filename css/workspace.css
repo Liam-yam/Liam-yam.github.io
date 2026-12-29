@@ -199,6 +199,18 @@
   stroke-width: 12;
 }
 
+.teeth {
+  fill: var(--background);
+}
+
+.night .teeth {
+  fill: #ffffff;
+}
+
+.night .worker-hair {
+  fill: var(--background);
+}
+
 .worker-cheek {
   fill: var(--lens);
   opacity: 0.55;
