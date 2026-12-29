@@ -86,7 +86,7 @@ function drawWizardFace() {
   return `
     <g id="wizardFace">
       ${cheeks}
-      <g class="wizard-eyes eyes-open">${openEyes}</g>
+      <g id="wizardEyes"><g class="wizard-eyes eyes-open">${openEyes}</g></g>
       <g class="wizard-eyes eyes-happy">${happyEyes}</g>
       <g class="wizard-eyes eyes-sleepy">${sleepyEyes}</g>
       <path class="line line-thin" d="M76 112Q83 119 90 112" />

@@ -50,18 +50,18 @@ function createFact(fact) {
   return `<li><strong>${fact.title}</strong>${fact.detail}</li>`;
 }
 
-function createCertificateImage(certificate) {
+function createCertificateImage(certificate, index) {
   if (!certificate.image) {
     return '<div class="placeholder">Certificate image here</div>';
   }
   return `
-    <a href="assets/images/${certificate.image}">
+    <button class="certificate-button" type="button" data-index="${index}" aria-haspopup="dialog">
       <img src="assets/images/${certificate.image}" alt="${certificate.title} certificate" loading="lazy" />
-    </a>
+    </button>
   `;
 }
 
-function createCertificate(certificate) {
+function createCertificate(certificate, index) {
   return `
     <article class="certificate">
       <p class="certificate-date">${certificate.date}</p>
@@ -69,7 +69,7 @@ function createCertificate(certificate) {
         <h3>${certificate.title}</h3>
         <p>${certificate.issuer}</p>
       </div>
-      ${createCertificateImage(certificate)}
+      ${createCertificateImage(certificate, index)}
     </article>
   `;
 }

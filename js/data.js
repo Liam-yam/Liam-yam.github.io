@@ -89,6 +89,13 @@ const skills = [
   { title: 'Web and tools', detail: 'PHP, JavaScript, Bootstrap, Git, Figma' }
 ];
 
+const cv = {
+  title: 'My CV',
+  detail: 'Zoom in to read it up close.',
+  image: 'cv/cv-page.png',
+  alt: 'CV of Liam Mathew Palomo. The Download CV button has the text version.'
+};
+
 const certificates = [
   { title: 'Network Addressing and Basic Troubleshooting', issuer: 'Cisco Networking Academy', date: 'Oct 12, 2026', image: 'certificates/cisco-network-addressing.jpg' },
   { title: 'Getting Started with Cisco Packet Tracer', issuer: 'Cisco Networking Academy', date: 'Oct 12, 2026', image: 'certificates/cisco-packet-tracer.jpg' },
@@ -100,10 +107,32 @@ const certificates = [
 ];
 
 const events = [
-  { name: 'Workshop name', type: 'Workshop', date: 'Month and year', organizer: 'Organizer name', place: 'Venue or online', learned: 'One line on what you learned goes here.', photo: '' },
-  { name: 'Seminar name', type: 'Seminar', date: 'Month and year', organizer: 'Organizer name', place: 'Venue or online', learned: 'One line on what you learned goes here.', photo: '' },
-  { name: 'Workshop name', type: 'Workshop', date: 'Month and year', organizer: 'Organizer name', place: 'Venue or online', learned: 'One line on what you learned goes here.', photo: '' },
-  { name: 'Seminar name', type: 'Seminar', date: 'Month and year', organizer: 'Organizer name', place: 'Venue or online', learned: 'One line on what you learned goes here.', photo: '' }
+  {
+    name: "Hackin' Ka Na Lang 2026",
+    theme: 'Human Firewall 2.0: Cyber Hygiene in the Age of A.I.',
+    date: 'November 14, 2026',
+    place: 'Cultural Center of Lipa City, Batangas',
+    organizer: { name: "Sophie's Information Technology Services (SITESPHIL)", link: 'https://www.facebook.com/sitesphil' },
+    summary: 'A cybersecurity seminar on how AI is changing online threats, and the everyday habits that protect people and their data.',
+    highlight: '4th place in the live CTF game',
+    result: 'I joined a capture-the-flag game that Engr. Benjie Zamora created on the spot, and finished in 4th place. I really enjoyed competing, and I was thrilled with how it went.',
+    learned: [
+      { title: 'Phishing and social engineering', detail: 'Spotting suspicious messages and impersonation tricks, and checking who is really asking before sharing information or sending money.' },
+      { title: 'AI and emerging threats', detail: 'How AI is reshaping attacks, from AI-assisted scams to manipulation, and practical ways to stay safe as threats get smarter.' },
+      { title: 'Privacy and data protection', detail: 'Protecting accounts and devices, building safer password habits, and lowering the risk of data leaks and oversharing.' }
+    ],
+    speakers: [
+      { title: 'Raymond Friedman, PhD', detail: 'President, Mile2 Cybersecurity Institute. Spoke on governing autonomous AI agents before they become critical infrastructure threats.' },
+      { title: 'Ricson Singson Que', detail: 'President and CEO, SQrity Consulting OPC. Spoke on building a cybersecurity career, from certifications to practical skills.' },
+      { title: 'Jol Villaviza', detail: 'LPI APC, Linux Professional Institute. Spoke on Linux skills and the LPI certification path.' },
+      { title: 'Engr. Benjie Brian A. Zamora, MIS', detail: 'Founder and President, SITESPHIL. Gave the talk "Beyond Every Commit: Securing What Comes Next" and made the CTF game.' }
+    ],
+    photos: [
+      { image: 'events/hknl-2026-ctf.jpg', alt: "The CTF game rules on screen beside the Hackin' Ka Na Lang 2026 banner, with the audience seated", caption: 'The live CTF game being explained on stage.' },
+      { image: 'events/hknl-2026-ricson-que.jpg', alt: 'Liam and Ricson Singson Que standing together in the event hall', caption: 'With Ricson Singson Que, one of the speakers.' },
+      { image: 'events/hknl-2026-stage.jpg', alt: "The Hackin' Ka Na Lang 2026 banner on stage", caption: 'The stage at the Cultural Center of Lipa City.' }
+    ]
+  }
 ];
 
 const hireQuestions = [

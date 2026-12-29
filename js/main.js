@@ -10,6 +10,7 @@ function animate(now) {
 
 showLists();
 setUpEvents();
+setUpPreview();
 setUpHireForm();
 setUpPortrait();
 setUpWizard();

@@ -1,11 +1,25 @@
-const wanderAfter = 5000;
-const sleepAfter = 16000;
+const walkSpeed = 70;
+const napChance = 0.08;
+const strollChance = 0.4;
+const teleportChance = 0.25;
+const leapHeight = 200;
+const leapWidth = 260;
 const dragDistance = 6;
 
 const flights = {
   hop: updateHop,
   parachute: updateParachute,
-  broom: updateBroom
+  broom: updateBroom,
+  leap: updateLeap,
+  trip: updateTrip
+};
+
+const flightModes = {
+  hop: 'hop',
+  parachute: 'parachute',
+  broom: 'broom',
+  leap: 'hop',
+  trip: 'broom'
 };
 
 let drag = null;
@@ -40,7 +54,7 @@ function moveDrag(event) {
   }
   if (!drag.hasMoved) {
     drag.hasMoved = true;
-    wizard.flight = null;
+    stopRoute();
     wizard.tilt = 0;
     stopTalking();
     setWizardMode('held');
@@ -66,13 +80,44 @@ function endDrag(event) {
   drag = null;
 }
 
-function chooseFlight() {
-  const isNearGround = wizard.y > -44;
-  const isUpperHalf = getWizardCenter().y < window.innerHeight / 2;
-  if (isNearGround) {
-    return 'hop';
-  }
-  return isUpperHalf ? 'broom' : 'parachute';
+function stopRoute() {
+  wizard.flight = null;
+  wizard.ledge = null;
+  wizard.walkTo = null;
+  wizard.nextStop = null;
+  wizard.isNapping = false;
+}
+
+function startFlight(type, details) {
+  const lastLedge = wizard.ledge;
+  stopRoute();
+  wizard.lastLedge = lastLedge;
+  wizard.flight = {
+    type,
+    startTime: performance.now(),
+    startX: wizard.x,
+    startY: wizard.y,
+    ledge: null,
+    speedX: 0,
+    speedY: 0,
+    ...details
+  };
+  setWizardMode(flightModes[type]);
+}
+
+function startFall() {
+  const ledge = getLedgeBelow();
+  const height = getSurface(ledge).y - wizard.y;
+  startFlight(height < 90 ? 'hop' : 'parachute', { ledge });
+}
+
+function startBroomRide() {
+  startFlight('broom', {
+    duration: limit(-wizard.y / 135, 3.4, 5.6),
+    heading: wizard.x < getFarthestX() / 2 ? 1 : -1
+  });
+  saySomething('Wheee!', 1500);
+  showSparkles(getWizardPoint(83, 130), 10, 60);
 }
 
 function dropWizard() {
@@ -83,38 +128,40 @@ function dropWizard() {
     return;
   }
 
-  const type = chooseFlight();
-  wizard.flight = {
-    type,
-    startTime: performance.now(),
-    startY: wizard.y,
-    duration: limit(-wizard.y / 135, 3.4, 5.6),
-    speedX: 0,
-    speedY: 0,
-    heading: wizard.x < getFarthestX() / 2 ? 1 : -1
-  };
-  setWizardMode(type);
-
-  if (type === 'broom') {
-    saySomething('Wheee!', 1500);
-    showSparkles(getWizardPoint(83, 130), 10, 60);
+  const height = getSurface(getLedgeBelow()).y - wizard.y;
+  const isUpperHalf = getWizardCenter().y < window.innerHeight / 2;
+  if (isUpperHalf && height > 90) {
+    startBroomRide();
+  } else {
+    startFall();
   }
 }
 
-function landWizard(now) {
-  wizard.y = 0;
-  wizard.tilt = 0;
-  wizard.flight = null;
-  wizard.lastActive = now;
-  wizard.busyUntil = now + 700;
+function rest(now, time) {
+  wizard.stayUntil = now + time;
   setWizardMode('idle');
-  showSparkles(getWizardPoint(83, 150), 9, 50);
+}
+
+function landWizard(now) {
+  const { type, ledge } = wizard.flight;
+  const surface = getSurface(ledge);
+  wizard.flight = null;
+  wizard.ledge = ledge;
+  wizard.x = limit(wizard.x, surface.left, surface.right);
+  wizard.y = surface.y;
+  wizard.tilt = 0;
+  rest(now, randomBetween(1800, 5200));
+  showSparkles(getWizardPoint(83, 150), type === 'leap' ? 4 : 9, 50);
+}
+
+function hasReachedSurface(flight) {
+  return wizard.y >= getSurface(flight.ledge).y;
 }
 
 function updateHop(flight, seconds) {
   flight.speedY += 1500 * seconds;
   wizard.y += flight.speedY * seconds;
-  return wizard.y >= 0;
+  return hasReachedSurface(flight);
 }
 
 function updateParachute(flight, seconds, now) {
@@ -124,7 +171,19 @@ function updateParachute(flight, seconds, now) {
   wizard.y += flight.speedY * seconds;
   wizard.x -= Math.cos(time * 2.1) * 30 * seconds;
   wizard.tilt = Math.sin(time * 2.1) * 9 * Math.min(1, time * 1.6);
-  return wizard.y >= 0;
+  return hasReachedSurface(flight);
+}
+
+function poseOnBroom(flight, fallSpeed, seconds, now) {
+  const noseAngle = Math.atan2(fallSpeed, Math.abs(flight.speedX) + 90) * (180 / Math.PI);
+  const targetTilt = limit(noseAngle * Math.sign(flight.speedX), -24, 24);
+  wizard.tilt += (targetTilt - wizard.tilt) * easeAmount(7, seconds);
+
+  const side = flight.speedX < 0 ? -1 : 1;
+  const broomWidth = side * limit(Math.abs(flight.speedX) / 170, 0.12, 1);
+  wizard.direction = side;
+  find('#wizardBroom').setAttribute('transform', `translate(83 0) scale(${broomWidth} 1) translate(-83 0)`);
+  leaveSparkleTrail(now, getWizardPoint(side === 1 ? -24 : 190, 138), 70);
 }
 
 function updateBroom(flight, seconds, now) {
@@ -143,92 +202,171 @@ function updateBroom(flight, seconds, now) {
   wizard.x += flight.speedX * seconds;
 
   const previousY = wizard.y;
-  const smoothProgress = progress * progress * (3 - 2 * progress);
   const swoop = Math.sin(progress * Math.PI * 4) * 36 * (1 - progress);
-  wizard.y = Math.min(0, flight.startY * (1 - smoothProgress) + swoop);
+  wizard.y = Math.min(0, flight.startY * (1 - smoothStep(progress)) + swoop);
 
-  const fallSpeed = (wizard.y - previousY) / Math.max(seconds, 0.001);
-  const noseAngle = Math.atan2(fallSpeed, Math.abs(flight.speedX) + 90) * (180 / Math.PI);
-  const targetTilt = limit(noseAngle * Math.sign(flight.speedX), -24, 24);
-  wizard.tilt += (targetTilt - wizard.tilt) * easeAmount(7, seconds);
-
-  const side = flight.speedX < 0 ? -1 : 1;
-  const broomWidth = side * limit(Math.abs(flight.speedX) / 170, 0.12, 1);
-  find('#wizardBroom').setAttribute('transform', `translate(83 0) scale(${broomWidth} 1) translate(-83 0)`);
-  leaveSparkleTrail(now, getWizardPoint(side === 1 ? -24 : 190, 138), 70);
-
+  poseOnBroom(flight, (wizard.y - previousY) / Math.max(seconds, 0.001), seconds, now);
   return progress === 1;
 }
 
-function getSpotNearPointer() {
-  const width = wizardButton.offsetWidth;
-  const side = getWizardCenter().x < pointer.x ? -1 : 1;
-  return pointer.x - width / 2 + side * width * 0.9;
+function smoothStep(progress) {
+  return progress * progress * (3 - 2 * progress);
 }
 
-function getWanderSpot(now) {
-  if (now > wizard.nextWander) {
-    wizard.wanderTo = randomBetween(8, getFarthestX());
-    wizard.nextWander = now + randomBetween(3200, 5800);
-  }
-  return wizard.wanderTo;
+function moveAlongFlight(flight, progress, arc) {
+  const targetY = getSurface(flight.ledge).y;
+  wizard.x = flight.startX + (flight.targetX - flight.startX) * progress;
+  wizard.y = Math.min(0, flight.startY + (targetY - flight.startY) * progress - arc);
 }
 
-function teleportWizard(targetX, now) {
+function updateLeap(flight, seconds, now) {
+  const progress = Math.min(1, (now - flight.startTime) / 1000 / flight.duration);
+  moveAlongFlight(flight, progress, Math.sin(progress * Math.PI) * flight.arc);
+  wizard.tilt = Math.cos(progress * Math.PI) * -8 * wizard.direction;
+  return progress === 1;
+}
+
+function updateTrip(flight, seconds, now) {
+  const progress = Math.min(1, (now - flight.startTime) / 1000 / flight.duration);
+  const previousX = wizard.x;
+  const previousY = wizard.y;
+  moveAlongFlight(flight, smoothStep(progress), Math.sin(progress * Math.PI) * flight.arc);
+
+  const time = Math.max(seconds, 0.001);
+  flight.speedX = (wizard.x - previousX) / time;
+  poseOnBroom(flight, (wizard.y - previousY) / time, seconds, now);
+  return progress === 1;
+}
+
+function teleportWizard(stop, now) {
   wizard.busyUntil = now + 760;
-  setWizardMode('idle');
+  rest(now, randomBetween(2600, 5200));
   showSparkles(getWizardPoint(83, 90), 12, 80);
   wizardButton.classList.add('is-teleporting');
 
   setTimeout(() => {
     wizardButton.classList.remove('is-teleporting');
-    if (drag || wizard.flight) {
+    if (drag || wizard.flight || (stop.ledge && !canStayOn(stop.ledge))) {
       return;
     }
-    wizard.x = targetX;
+    wizard.lastLedge = wizard.ledge;
+    wizard.ledge = stop.ledge;
+    wizard.x = stop.x;
+    wizard.y = getSurface(stop.ledge).y;
     placeWizard();
     showSparkles(getWizardPoint(83, 90), 12, 80);
   }, 280);
 }
 
-function walkTo(targetX, maxSpeed, now, seconds) {
-  const distance = targetX - wizard.x;
-  const step = Math.min(Math.abs(distance), maxSpeed * seconds);
-  wizard.direction = Math.sign(distance);
-  wizard.x += wizard.direction * step;
-  wizard.tilt = wizard.direction * 4;
-  setWizardMode('walk');
-  leaveSparkleTrail(now, getWandTip(), 380);
+function startTrip(stop, now) {
+  wizard.nextStop = null;
+  if (stop.ledge && !canGoTo(stop.ledge)) {
+    rest(now, 600);
+    return;
+  }
+
+  const distanceX = stop.x - wizard.x;
+  const distanceY = getSurface(stop.ledge).y - wizard.y;
+  const distance = Math.hypot(distanceX, distanceY);
+  const isClose = Math.abs(distanceX) < leapWidth;
+  const details = { ledge: stop.ledge, targetX: stop.x };
+  wizard.direction = Math.sign(distanceX) || 1;
+
+  if (isClose && Math.abs(distanceY) < leapHeight) {
+    startFlight('leap', { ...details, duration: limit(0.45 + distance / 520, 0.55, 1.1), arc: 34 + distance * 0.18 });
+  } else if (isClose && !stop.ledge) {
+    startFall();
+  } else if (Math.random() < teleportChance) {
+    teleportWizard(stop, now);
+  } else {
+    startFlight('trip', { ...details, duration: limit(distance / 230, 1.6, 4.2), arc: 50 });
+  }
 }
 
-function updateOnGround(now, seconds) {
-  const quietTime = now - wizard.lastActive;
-  wizard.tilt = 0;
+function goTo(stop, now) {
+  const surface = getSurface(wizard.ledge);
+  const startX = limit(stop.x, surface.left, surface.right);
+  if (Math.abs(startX - wizard.x) > window.innerWidth * 0.45) {
+    startTrip(stop, now);
+    return;
+  }
+  wizard.walkTo = startX;
+  wizard.nextStop = stop;
+}
 
+function startNextActivity(now) {
+  const surface = getSurface(wizard.ledge);
+  const hasRoomToWalk = surface.right - surface.left > 50;
+  const luck = Math.random();
+  wizard.isNapping = false;
+
+  if (!wizard.ledge && luck < napChance) {
+    wizard.isNapping = true;
+    wizard.stayUntil = now + randomBetween(7000, 12000);
+  } else if (hasRoomToWalk && luck < napChance + strollChance) {
+    wizard.walkTo = pickSpot(wizard.ledge);
+  } else {
+    goTo(chooseNextStop(), now);
+  }
+}
+
+function walk(now, seconds) {
+  const surface = getSurface(wizard.ledge);
+  const distance = limit(wizard.walkTo, surface.left, surface.right) - wizard.x;
+  if (Math.abs(distance) > 2) {
+    wizard.direction = Math.sign(distance);
+    wizard.x += wizard.direction * Math.min(Math.abs(distance), walkSpeed * seconds);
+    wizard.tilt = wizard.direction * 4;
+    setWizardMode('walk');
+    leaveSparkleTrail(now, getWandTip(), 380);
+    return;
+  }
+
+  wizard.walkTo = null;
+  if (wizard.nextStop && wizard.nextStop.ledge !== wizard.ledge) {
+    startTrip(wizard.nextStop, now);
+  } else {
+    wizard.nextStop = null;
+    rest(now, randomBetween(2600, 6400));
+  }
+}
+
+function rideLedge() {
+  const surface = getSurface(wizard.ledge);
+  if (canStayOn(wizard.ledge)) {
+    wizard.x = limit(wizard.x, surface.left, surface.right);
+    wizard.y = surface.y;
+    return;
+  }
+  if (surface.y >= 0 && wizard.y > -60) {
+    stopRoute();
+    wizard.y = 0;
+    return;
+  }
+  startFall();
+}
+
+function updateOnSurface(now, seconds) {
+  wizard.tilt = 0;
   if (now < wizard.busyUntil) {
     setWizardMode('idle');
-    return;
-  }
-  if (quietTime > sleepAfter) {
-    setWizardMode('sleep');
-    return;
-  }
-
-  const isWandering = quietTime > wanderAfter;
-  const spot = isWandering ? getWanderSpot(now) : getSpotNearPointer();
-  const targetX = limit(spot, 8, getFarthestX());
-  const distance = Math.abs(targetX - wizard.x);
-  const isFarAway = distance > window.innerWidth * 0.36;
-  const pointerIsResting = quietTime > 600;
-  const stopDistance = wizard.mode === 'walk' ? 3 : wizardButton.offsetWidth * 0.35;
-
-  if (isFarAway && pointerIsResting && !isWandering) {
-    teleportWizard(targetX, now);
-  } else if (distance > stopDistance) {
-    const speed = isWandering ? 74 : Math.min(250, 90 + distance * 0.6);
-    walkTo(targetX, speed, now, seconds);
+  } else if (wizard.walkTo !== null) {
+    walk(now, seconds);
+  } else if (now < wizard.stayUntil) {
+    setWizardMode(wizard.isNapping ? 'sleep' : 'idle');
   } else {
-    setWizardMode('idle');
+    startNextActivity(now);
+  }
+}
+
+function updateFlight(now, seconds) {
+  const { flight } = wizard;
+  if (flight.ledge && !canStayOn(flight.ledge)) {
+    startFall();
+    return;
+  }
+  if (flights[flight.type](flight, seconds, now)) {
+    landWizard(now);
   }
 }
 
@@ -237,23 +375,18 @@ function updateWizard(now, seconds) {
     return;
   }
   if (!drag) {
+    if (wizard.ledge) {
+      rideLedge();
+    }
     if (wizard.flight) {
-      const updateFlight = flights[wizard.flight.type];
-      const hasLanded = updateFlight(wizard.flight, seconds, now);
-      if (hasLanded) {
-        landWizard(now);
-      }
+      updateFlight(now, seconds);
     } else {
-      updateOnGround(now, seconds);
+      updateOnSurface(now, seconds);
     }
     wizard.x = limit(wizard.x, 0, getFarthestX());
     placeWizard();
   }
-  moveWizardParts();
-}
-
-function keepWizardAwake() {
-  wizard.lastActive = performance.now();
+  moveWizardParts(now, seconds);
 }
 
 function setUpWizardDragging() {
@@ -263,6 +396,4 @@ function setUpWizardDragging() {
   wizardButton.addEventListener('pointercancel', endDrag);
   wizardButton.addEventListener('mousedown', (event) => event.preventDefault());
   wizardButton.addEventListener('dragstart', (event) => event.preventDefault());
-  window.addEventListener('pointermove', keepWizardAwake, { passive: true });
-  window.addEventListener('scroll', keepWizardAwake, { passive: true });
 }

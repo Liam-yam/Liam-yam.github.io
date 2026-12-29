@@ -93,6 +93,10 @@
             <h1>About me</h1>
             <div class="rule"></div>
             <p class="lead">I study <strong>Information Technology at PUP Sto. Tomas</strong>. I build web platforms, and I practice the networks behind them.</p>
+            <div class="button-row">
+              <a class="button button-solid" href="assets/mycv.pdf" download="Liam-Mathew-Palomo-CV.pdf">Download CV</a>
+              <button class="button" id="viewCv" type="button" aria-haspopup="dialog">View CV</button>
+            </div>
           </div>
           <div class="about-photo">
             <div class="stripes"></div>
@@ -166,17 +170,38 @@
   <button class="wizard" id="wizard" type="button" aria-label="Wizard pet. Press for a spell."></button>
 
   <dialog class="event-dialog" id="eventDialog" aria-labelledby="eventName">
-    <div class="event-dialog-content">
-      <div id="eventPhoto"></div>
-      <div aria-live="polite">
+    <div class="preview-header">
+      <div>
         <h2 id="eventName"></h2>
-        <dl id="eventDetails"></dl>
+        <p id="eventTheme"></p>
       </div>
+      <button class="text-button" id="closeEvent" type="button">Close</button>
     </div>
-    <div class="event-dialog-actions">
+    <div class="event-dialog-content" id="eventContent" tabindex="0" role="region" aria-labelledby="eventName">
+      <div class="event-gallery">
+        <img id="eventPhoto" alt="" />
+        <p id="eventCaption" aria-live="polite"></p>
+        <div class="event-thumbs" id="eventThumbs"></div>
+      </div>
+      <dl id="eventDetails"></dl>
+    </div>
+    <div class="event-dialog-actions" id="eventActions">
       <button class="text-button" id="previousEvent" type="button">Previous</button>
       <button class="text-button" id="nextEvent" type="button">Next</button>
-      <button class="text-button" id="closeEvent" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <dialog class="event-dialog preview-dialog" id="previewDialog" aria-labelledby="previewTitle">
+    <div class="preview-header">
+      <div>
+        <h2 id="previewTitle"></h2>
+        <p id="previewDetail"></p>
+      </div>
+      <button class="text-button" id="closePreview" type="button">Close</button>
+    </div>
+    <div class="preview-page" id="previewPage" tabindex="0" role="region" aria-labelledby="previewTitle"></div>
+    <div class="event-dialog-actions">
+      <button class="text-button" id="zoomPreview" type="button">Zoom in</button>
     </div>
   </dialog>
 
@@ -185,12 +210,14 @@
   <script src="js/lists.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/events.js"></script>
+  <script src="js/preview.js"></script>
   <script src="js/hire.js"></script>
   <script src="js/portrait-drawing.js"></script>
   <script src="js/portrait.js"></script>
   <script src="js/wizard-drawing.js"></script>
   <script src="js/wizard.js"></script>
   <script src="js/wizard-spells.js"></script>
+  <script src="js/wizard-routes.js"></script>
   <script src="js/wizard-movement.js"></script>
   <script src="js/main.js"></script>
 </body>

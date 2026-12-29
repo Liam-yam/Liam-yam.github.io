@@ -1,6 +1,7 @@
 const wizardButton = find('#wizard');
 const wizardToggle = find('#wizardToggle');
 const wizardModes = ['walk', 'sleep', 'held', 'hop', 'parachute', 'broom'];
+const watchTime = 4000;
 const sparkleColors = ['--lens', '--lens', '--line', '--fill'];
 
 const wizard = {
@@ -10,11 +11,17 @@ const wizard = {
   direction: 1,
   tilt: 0,
   flight: null,
-  lastActive: 0,
+  ledge: null,
+  lastLedge: null,
+  walkTo: null,
+  nextStop: null,
+  isNapping: false,
+  stayUntil: 0,
   busyUntil: 0,
-  wanderTo: 0,
-  nextWander: 0,
-  nextSparkle: 0
+  nextSparkle: 0,
+  turn: 0,
+  eyeX: 0,
+  eyeY: 0
 };
 
 let speechTimer;
@@ -118,16 +125,31 @@ function leaveSparkleTrail(now, point, waitTime) {
   }
 }
 
-function moveWizardParts() {
+function getLookDirection(now) {
+  const isWatchingMouse = now - pointer.lastMove < watchTime;
+  if (!isWatchingMouse) {
+    return { x: wizard.turn * 0.7, y: 0 };
+  }
   const box = wizardButton.getBoundingClientRect();
-  const lookX = limit((pointer.x - box.left - box.width / 2) / 260, -1, 1);
-  const lookY = limit((pointer.y - box.top - box.height * 0.6) / 260, -1, 1);
-  const awake = wizard.mode === 'sleep' ? 0 : 1;
+  return {
+    x: limit((pointer.x - box.left - box.width / 2) / 260, -1, 1),
+    y: limit((pointer.y - box.top - box.height * 0.6) / 260, -1, 1)
+  };
+}
+
+function moveWizardParts(now, seconds) {
+  const isMoving = wizard.mode === 'walk' || wizard.flight !== null;
+  const look = getLookDirection(now);
   const tiltCenterY = wizard.mode === 'parachute' ? -60 : 130;
 
-  find('#wizardFace').setAttribute('transform', `translate(${lookX * 6 * awake} ${lookY * 3 * awake})`);
-  find('#wizardHat').setAttribute('transform', `rotate(${lookX * 2.6 * awake} 83 78)`);
-  find('#owlPupils').setAttribute('transform', `translate(${lookX * 2.6} ${lookY * 2.4})`);
+  wizard.turn += ((isMoving ? wizard.direction : 0) - wizard.turn) * easeAmount(6, seconds);
+  wizard.eyeX += (look.x - wizard.eyeX) * easeAmount(12, seconds);
+  wizard.eyeY += (look.y - wizard.eyeY) * easeAmount(12, seconds);
+
+  find('#wizardFace').setAttribute('transform', `translate(${wizard.turn * 5} 0)`);
+  find('#wizardHat').setAttribute('transform', `rotate(${wizard.turn * 2.6} 83 78)`);
+  find('#wizardEyes').setAttribute('transform', `translate(${wizard.eyeX * 4.5} ${wizard.eyeY * 3.5})`);
+  find('#owlPupils').setAttribute('transform', `translate(${wizard.eyeX * 2.6} ${wizard.eyeY * 2.4})`);
   find('#wizardTilt').setAttribute('transform', `rotate(${wizard.tilt} 83 ${tiltCenterY})`);
 }
 
@@ -137,9 +159,8 @@ function showWizard(isVisible) {
   if (isVisible) {
     wizard.x = limit(window.innerWidth * 0.6, 8, getFarthestX());
     wizard.y = 0;
-    wizard.flight = null;
-    wizard.lastActive = performance.now();
-    wizard.busyUntil = wizard.lastActive + 1400;
+    stopRoute();
+    wizard.busyUntil = performance.now() + 1400;
     setWizardMode('idle');
     placeWizard();
   }

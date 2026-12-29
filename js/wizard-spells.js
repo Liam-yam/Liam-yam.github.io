@@ -50,7 +50,7 @@ function castNextSpell() {
     return;
   }
   const now = performance.now();
-  wizard.lastActive = now;
+  wizard.isNapping = false;
   wizard.busyUntil = now + owlFlightTime;
   if (!wizard.flight) {
     setWizardMode('idle');
