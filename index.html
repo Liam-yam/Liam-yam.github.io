@@ -14,11 +14,21 @@
 
   <link href="css/style.css" rel="stylesheet" />
   <link href="css/portrait.css" rel="stylesheet" />
-  <link href="css/wizard.css" rel="stylesheet" />
+  <link href="css/owl.css" rel="stylesheet" />
   <link href="css/workspace.css" rel="stylesheet" />
+  <link href="css/splash.css" rel="stylesheet" />
 </head>
 
 <body data-page="home">
+  <div class="splash" id="splash" hidden>
+    <div id="splashStage" aria-hidden="true"></div>
+    <button class="text-button splash-skip" type="button">Skip</button>
+  </div>
+  <script src="js/helpers.js"></script>
+  <script src="js/portrait-drawing.js"></script>
+  <script src="js/splash-drawing.js"></script>
+  <script src="js/splash.js"></script>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="frame">
@@ -55,22 +65,8 @@
         </div>
 
         <div class="container section">
-          <h2>Start with survAIval</h2>
-          <div class="project-row">
-            <div>
-              <p class="lead">A disaster monitoring platform for barangays. Residents send a one-tap SOS with live location, and officials manage every incident in one portal.</p>
-              <a class="button" href="#work">See all my work</a>
-            </div>
-            <div class="screenshot">
-              <div class="stripes"></div>
-              <img src="assets/images/projects/survaival.jpg" alt="survAIval sign-in screen" />
-            </div>
-          </div>
-        </div>
-
-        <div class="container section">
-          <h2>Seminars and workshops</h2>
-          <p class="lead">Events I've attended, and what I took from each one.</p>
+          <h2>Seminars and documentation</h2>
+          <p class="lead">Seminars and workshops I've attended, and work I've documented.</p>
           <div class="event-list" id="eventList"></div>
         </div>
       </section>
@@ -86,6 +82,47 @@
             <a class="button" href="https://github.com/Liam-yam?tab=repositories">All repositories</a>
           </div>
           <div class="project-grid" id="otherProjects"></div>
+        </div>
+      </section>
+
+      <section data-section="talisay" hidden>
+        <div class="container section">
+          <h1>Computer labs for PUP Talisay</h1>
+          <div class="rule"></div>
+          <div class="project-row story-intro">
+            <div>
+              <p class="lead">I was <strong>one of the leads</strong> of the student team that set up the computers and network at PUP Talisay Campus.</p>
+              <dl class="story-facts" id="talisayFacts"></dl>
+            </div>
+            <div class="screenshot">
+              <div class="stripes"></div>
+              <img src="assets/images/documentation/talisay-team.jpg" alt="Four people giving a thumbs up behind a row of computers in a PUP Talisay lab" />
+            </div>
+          </div>
+        </div>
+
+        <div class="container section story-columns">
+          <div>
+            <h2>What we set up</h2>
+            <p>Two computer labs, the library and the faculty center. Most of the computers came from PUP Sta. Mesa, the university's main campus.</p>
+          </div>
+          <div>
+            <h2>The hard part</h2>
+            <p>We didn't have the budget for the network structure we first wanted. We planned an alternative, and it took the whole budget to build.</p>
+          </div>
+        </div>
+
+        <div class="container section">
+          <h2>How it went</h2>
+          <ol class="timeline" id="talisayTimeline"></ol>
+        </div>
+
+        <div class="container section">
+          <h2>References</h2>
+          <ul class="reference-list" id="talisayReferences"></ul>
+          <div class="button-row">
+            <a class="button" href="#home">Back to home</a>
+          </div>
         </div>
       </section>
 
@@ -162,14 +199,14 @@
       <div class="container footer-content">
         <div class="footer-links">
           <div class="social-links" id="footerLinks"></div>
-          <button class="text-button" id="wizardToggle" type="button">Hide the pet</button>
+          <button class="text-button" id="owlToggle" type="button">Hide the pet</button>
         </div>
         <p>© <span id="year"></span> Liam Mathew Palomo</p>
       </div>
     </footer>
   </div>
 
-  <button class="wizard" id="wizard" type="button" aria-label="Wizard pet. Press for a spell."></button>
+  <button class="owl" id="owl" type="button" aria-label="Barn owl pet. Press for a trick."></button>
 
   <dialog class="event-dialog" id="eventDialog" aria-labelledby="eventName">
     <div class="preview-header">
@@ -208,19 +245,17 @@
   </dialog>
 
   <script src="js/data.js"></script>
-  <script src="js/helpers.js"></script>
   <script src="js/lists.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/events.js"></script>
   <script src="js/preview.js"></script>
   <script src="js/hire.js"></script>
-  <script src="js/portrait-drawing.js"></script>
   <script src="js/portrait.js"></script>
-  <script src="js/wizard-drawing.js"></script>
-  <script src="js/wizard.js"></script>
-  <script src="js/wizard-spells.js"></script>
-  <script src="js/wizard-routes.js"></script>
-  <script src="js/wizard-movement.js"></script>
+  <script src="js/owl-drawing.js"></script>
+  <script src="js/owl.js"></script>
+  <script src="js/owl-skills.js"></script>
+  <script src="js/owl-routes.js"></script>
+  <script src="js/owl-movement.js"></script>
   <script src="js/workspace-drawing.js"></script>
   <script src="js/workspace.js"></script>
   <script src="js/main.js"></script>

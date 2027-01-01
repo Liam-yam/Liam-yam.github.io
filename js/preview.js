@@ -23,12 +23,27 @@ function showCertificate(certificate) {
   });
 }
 
+function showTimelinePhoto(step) {
+  showPreview({
+    title: step.title,
+    detail: `PUP Talisay Campus, ${step.date}`,
+    image: step.image,
+    alt: step.imageAlt
+  });
+}
+
 function setUpPreview() {
   find('#viewCv').addEventListener('click', () => showPreview(cv));
 
   for (const button of document.querySelectorAll('.certificate-button')) {
     button.addEventListener('click', () => {
       showCertificate(certificates[Number(button.dataset.index)]);
+    });
+  }
+
+  for (const button of document.querySelectorAll('.timeline-button')) {
+    button.addEventListener('click', () => {
+      showTimelinePhoto(talisayTimeline[Number(button.dataset.index)]);
     });
   }
 

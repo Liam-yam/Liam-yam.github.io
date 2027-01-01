@@ -25,8 +25,8 @@ function getSurface(ledge) {
     return { left: 8, right: getFarthestX(), y: 0 };
   }
   const box = ledge.getBoundingClientRect();
-  const width = wizardButton.offsetWidth;
-  const spaceUnderFeet = wizardButton.offsetHeight * 0.026;
+  const width = owlButton.offsetWidth;
+  const spaceUnderFeet = owlButton.offsetHeight * 0.026;
   return {
     left: Math.max(0, box.left - width * 0.25),
     right: Math.min(getFarthestX(), box.right - width * 0.73),
@@ -35,23 +35,23 @@ function getSurface(ledge) {
 }
 
 function getHeadroom(surface) {
-  return window.innerHeight + surface.y - wizardButton.offsetHeight;
+  return window.innerHeight + surface.y - owlButton.offsetHeight;
 }
 
 function canStayOn(ledge) {
   const surface = getSurface(ledge);
-  return surface.right > surface.left && surface.y < 0 && getHeadroom(surface) > wizardButton.offsetHeight * -0.45;
+  return surface.right > surface.left && surface.y < 0 && getHeadroom(surface) > owlButton.offsetHeight * -0.45;
 }
 
 function canGoTo(ledge) {
   const surface = getSurface(ledge);
-  const lowest = isWizardAtWork() ? 0 : wizardButton.offsetHeight * -0.5;
-  const ceiling = isWizardAtWork() ? find('#menuSocials').getBoundingClientRect().bottom : 44;
+  const lowest = isOwlAtWork() ? 0 : owlButton.offsetHeight * -0.5;
+  const ceiling = isOwlAtWork() ? find('#menuSocials').getBoundingClientRect().bottom : 44;
   return surface.right > surface.left && surface.y < lowest && getHeadroom(surface) > ceiling;
 }
 
 function getOpenLedges() {
-  const selector = isWizardAtWork() ? '.workspace-ledge' : ledgeSelector;
+  const selector = isOwlAtWork() ? '.workspace-ledge' : ledgeSelector;
   return [...document.querySelectorAll(selector)].filter(canGoTo);
 }
 
@@ -59,9 +59,9 @@ function getLedgeBelow() {
   let highest = null;
   for (const ledge of getOpenLedges()) {
     const surface = getSurface(ledge);
-    const isUnderneath = wizard.x >= surface.left && wizard.x <= surface.right && surface.y >= wizard.y;
+    const isUnderneath = owl.x >= surface.left && owl.x <= surface.right && surface.y >= owl.y;
     const isHigher = !highest || surface.y < getSurface(highest).y;
-    if (ledge !== wizard.ledge && isUnderneath && isHigher) {
+    if (ledge !== owl.ledge && isUnderneath && isHigher) {
       highest = ledge;
     }
   }
@@ -70,19 +70,19 @@ function getLedgeBelow() {
 
 function getDistanceTo(ledge) {
   const surface = getSurface(ledge);
-  const nearestX = limit(wizard.x, surface.left, surface.right);
-  return Math.hypot(nearestX - wizard.x, surface.y - wizard.y);
+  const nearestX = limit(owl.x, surface.left, surface.right);
+  return Math.hypot(nearestX - owl.x, surface.y - owl.y);
 }
 
 function countCoveredContent(x, y) {
-  const width = wizardButton.offsetWidth;
-  const height = wizardButton.offsetHeight;
+  const width = owlButton.offsetWidth;
+  const height = owlButton.offsetHeight;
   const bottom = window.innerHeight + y;
   let covered = 0;
   for (const across of [0.25, 0.5, 0.75]) {
     for (const up of [0.2, 0.5, 0.8]) {
       const elements = document.elementsFromPoint(x + width * across, bottom - height * up);
-      const behind = elements.find((element) => !wizardButton.contains(element));
+      const behind = elements.find((element) => !owlButton.contains(element));
       if (behind && behind.closest(contentSelector)) {
         covered += 1;
       }
@@ -105,15 +105,15 @@ function pickSpot(ledge) {
 }
 
 function chooseNextStop() {
-  const ledges = getOpenLedges().filter((ledge) => ledge !== wizard.ledge && ledge !== wizard.lastLedge);
-  const isGoingDown = wizard.ledge && !isWizardAtWork() && Math.random() < 0.3;
+  const ledges = getOpenLedges().filter((ledge) => ledge !== owl.ledge && ledge !== owl.lastLedge);
+  const isGoingDown = owl.ledge && !isOwlAtWork() && Math.random() < 0.3;
 
   if (isGoingDown || ledges.length === 0) {
-    wizard.lastLedge = null;
-    if (isWizardAtWork()) {
-      return { ledge: wizard.ledge, x: pickSpot(wizard.ledge) };
+    owl.lastLedge = null;
+    if (isOwlAtWork()) {
+      return { ledge: owl.ledge, x: pickSpot(owl.ledge) };
     }
-    return { ledge: null, x: wizard.ledge ? limit(wizard.x, 8, getFarthestX()) : pickSpot(null) };
+    return { ledge: null, x: owl.ledge ? limit(owl.x, 8, getFarthestX()) : pickSpot(null) };
   }
 
   ledges.sort((first, second) => getDistanceTo(first) - getDistanceTo(second));

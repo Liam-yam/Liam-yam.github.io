@@ -32,10 +32,10 @@ function lookAround(now) {
 
 function chooseGaze(now) {
   const isIdle = now - pointer.lastMove > idleAfter;
-  const canWatchWizard = isWizardAwake() && window.scrollY < 400;
+  const canWatchOwl = isOwlAwake() && window.scrollY < 400;
 
-  if (canWatchWizard && (isIdle || isWizardFlying())) {
-    const target = lookAt(getWizardCenter());
+  if (canWatchOwl && (isIdle || isOwlFlying())) {
+    const target = lookAt(getOwlCenter());
     return { x: target.x, y: target.y * 0.62 };
   }
   if (isIdle) {

@@ -74,6 +74,34 @@ function createCertificate(certificate, index) {
   `;
 }
 
+function createTimelineImage(step, index) {
+  if (!step.image) {
+    return '';
+  }
+  return `
+    <button class="timeline-button" type="button" data-index="${index}" aria-haspopup="dialog">
+      <img src="assets/images/${step.image}" width="1920" height="1080" alt="${step.imageAlt}" loading="lazy" />
+    </button>
+  `;
+}
+
+function createTimelineStep(step, index) {
+  return `
+    <li class="timeline-step">
+      <p class="timeline-date">${step.date}</p>
+      <div>
+        <h3>${step.title}</h3>
+        <p>${step.text}</p>
+      </div>
+      ${createTimelineImage(step, index)}
+    </li>
+  `;
+}
+
+function createReference(reference) {
+  return `<li><a href="${reference.link}">${reference.title}</a><span>${reference.source}, ${reference.date}</span></li>`;
+}
+
 function showLists() {
   const menuPages = pages.filter((page) => page.inMenu);
   const featured = projects.filter((project) => project.featured);
@@ -85,6 +113,9 @@ function showLists() {
   fillList('#footerLinks', footerLinks, createLink);
   fillList('#featuredProjects', featured, createFeaturedProject);
   fillList('#otherProjects', others, createProjectCard);
+  fillList('#talisayFacts', talisayFacts, createEventDetail);
+  fillList('#talisayTimeline', talisayTimeline, createTimelineStep);
+  fillList('#talisayReferences', talisayReferences, createReference);
   fillList('#leadershipList', leadership, createFact);
   fillList('#skillList', skills, createFact);
   fillList('#certificateList', certificates, createCertificate);

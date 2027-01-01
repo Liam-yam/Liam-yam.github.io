@@ -1,13 +1,13 @@
 const workspace = find('#workspace');
-const popInDelay = 900;
+const flyInDelay = 900;
 const sipCycle = 13000;
 const mugOnDesk = { x: 352, y: 168 };
 const mugAtMouth = { x: 249, y: 104 };
 
-let popInTimer;
+let flyInTimer;
 
-function isWizardAtWork() {
-  return wizardButton.classList.contains('is-at-work');
+function isOwlAtWork() {
+  return owlButton.classList.contains('is-at-work');
 }
 
 function getSipAmount(now) {
@@ -18,12 +18,12 @@ function getSipAmount(now) {
 }
 
 function getWorkerGlance(now) {
-  const isGlancing = isWizardAtWork() && now % 7000 < 2200;
+  const isGlancing = isOwlAtWork() && now % 7000 < 2200;
   if (!isGlancing) {
     return { x: Math.sin(now / 900) * 0.45, y: 0.75 };
   }
   const box = find('#workerHead').getBoundingClientRect();
-  const pet = getWizardCenter();
+  const pet = getOwlCenter();
   return {
     x: limit((pet.x - box.left - box.width / 2) / 200, -1, 1),
     y: limit((pet.y - box.top - box.height / 2) / 200, -1, 1)
@@ -58,41 +58,38 @@ function updateWorkspace(now, seconds) {
   }
 }
 
-function popWizardIn() {
-  wizardButton.classList.add('is-at-work');
+function flyOwlIn() {
+  owlButton.classList.add('is-at-work');
   const ledge = pickRandom(getOpenLedges());
   if (!ledge) {
-    wizardButton.classList.remove('is-at-work', 'is-teleporting');
+    owlButton.classList.remove('is-at-work', 'is-away');
     return;
   }
 
-  const now = performance.now();
+  const targetX = pickSpot(ledge);
+  const isComingFromLeft = targetX > getFarthestX() / 2;
   stopRoute();
-  wizard.ledge = ledge;
-  wizard.lastLedge = null;
-  wizard.x = pickSpot(ledge);
-  wizard.y = getSurface(ledge).y;
-  wizard.busyUntil = now + 1600;
-  rest(now, 3200);
-  placeWizard();
-  wizardButton.getBoundingClientRect();
-  wizardButton.classList.remove('is-teleporting');
-  showSparkles(getWizardPoint(83, 90), 14, 80);
-  saySomething('Just popping in!', 2200);
+  owl.lastLedge = null;
+  owl.x = isComingFromLeft ? 0 : getFarthestX();
+  owl.y = -window.innerHeight;
+  placeOwl();
+  owlButton.getBoundingClientRect();
+  owlButton.classList.remove('is-away');
+  startFlight('trip', { ledge, targetX, duration: 1.9, arc: 0, onLand: () => saySomething('Just flying in!', 2200) });
 }
 
 function startWorkday() {
-  const canVisit = !wizardButton.hidden && !reduceMotion && workspace.offsetHeight > 0;
+  const canVisit = !owlButton.hidden && !reduceMotion && workspace.offsetHeight > 0;
   if (canVisit) {
-    wizardButton.classList.add('is-teleporting');
-    clearTimeout(popInTimer);
-    popInTimer = setTimeout(popWizardIn, popInDelay);
+    owlButton.classList.add('is-away');
+    clearTimeout(flyInTimer);
+    flyInTimer = setTimeout(flyOwlIn, flyInDelay);
   }
 }
 
 function endWorkday() {
-  clearTimeout(popInTimer);
-  wizardButton.classList.remove('is-at-work', 'is-teleporting');
+  clearTimeout(flyInTimer);
+  owlButton.classList.remove('is-at-work', 'is-away');
 }
 
 function setUpWorkspace() {

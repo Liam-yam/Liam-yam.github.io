@@ -21,6 +21,10 @@ Portfolio: https://liam-yam.github.io
 - **[survAIval](https://github.com/Liam-yam/survAIval-A-Barangay-Smart-Disaster-Risk-Monitoring-Platform):** a Barangay smart disaster risk monitoring platform. *(Python, SQL, Bootstrap)*
 - **[Web Portfolio](https://github.com/Liam-yam/Liam-yam.github.io):** this personal developer portfolio. *(HTML, CSS, Bootstrap)*
 
+## Documentation
+
+- **[PUP Talisay Computer Labs](https://liam-yam.github.io/#talisay):** on November 7, 2025, our Computer Society team set up two computer labs, the library and the faculty center at PUP Talisay Campus. I was one of the project leads. *(Cisco Packet Tracer, network cabling, system installation)*
+
 ## Certifications
 
 - Network Addressing and Basic Troubleshooting, Cisco (2026)
@@ -35,7 +39,7 @@ Portfolio: https://liam-yam.github.io
 
 - Email: [palomoliamm@gmail.com](mailto:palomoliamm@gmail.com)
 - GitHub: [Liam-yam](https://github.com/Liam-yam)
-- LinkedIn: [Liam Palomo](https://www.linkedin.com/in/liam-palomo-029a48348/)
+- LinkedIn: [Liam Palomo](https://www.linkedin.com/in/liam-mathew-palomo-029a48348/)
 - Instagram: [@yam_jlp](https://www.instagram.com/yam_jlp/)
 
 ## License

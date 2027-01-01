@@ -5,6 +5,7 @@ const pages = [
   { name: 'work', label: 'Work', note: "The projects I've built.", inMenu: true },
   { name: 'about', label: 'About', note: 'Who I am and what I study.', inMenu: true },
   { name: 'credentialed', label: 'Credentialed', note: 'All my certifications.', inMenu: true },
+  { name: 'talisay', label: 'PUP Talisay computer labs', note: 'How we set up the labs.', inMenu: false },
   { name: 'hire', label: 'Hire me', note: 'Tell me what you need.', inMenu: false }
 ];
 
@@ -16,7 +17,7 @@ const oldPageNames = {
 
 const socials = [
   { label: 'GitHub', link: 'https://github.com/Liam-yam' },
-  { label: 'LinkedIn', link: 'https://www.linkedin.com/in/liam-palomo-029a48348/' },
+  { label: 'LinkedIn', link: 'https://www.linkedin.com/in/liam-mathew-palomo-029a48348/' },
   { label: 'Instagram', link: 'https://www.instagram.com/yam_jlp/' }
 ];
 
@@ -68,13 +69,71 @@ const projects = [
   },
   {
     title: 'Web Portfolio',
-    description: 'Personal developer portfolio with an animated portrait and a wizard pet.',
+    description: 'Personal developer portfolio with an animated portrait and a barn owl pet.',
     tools: ['HTML', 'CSS', 'JavaScript'],
     image: 'projects/portfolio.jpg',
     link: 'https://github.com/Liam-yam/Liam-yam.github.io',
     linkText: 'View code',
     featured: false
   }
+];
+
+const documentation = [
+  {
+    name: 'PUP Talisay computer labs',
+    date: 'November 7, 2025',
+    place: 'PUP Talisay Campus, Talisay, Batangas',
+    summary: 'Our Computer Society team installed systems, ran network cabling and set up internet in two computer labs, the library and the faculty center.',
+    highlight: 'One of the project leads',
+    link: '#talisay',
+    photos: [
+      { image: 'documentation/talisay-setup-day.jpg', alt: 'Computer Society members setting up a library computer beside a wall-mounted router' }
+    ]
+  }
+];
+
+const talisayFacts = [
+  { label: 'My role', value: 'One of the project leads' },
+  { label: 'Team', value: 'Computer Society (ComSoc), PUP Sto. Tomas' },
+  { label: 'Setup day', value: 'November 7, 2025' },
+  { label: 'Place', value: 'PUP Talisay Campus, Talisay, Batangas' }
+];
+
+const talisayTimeline = [
+  {
+    date: 'Before Nov 7, 2025',
+    title: 'Planning the network',
+    text: 'I planned a campus viewing first, so the design would fit the real rooms. We laid out the network in Cisco Packet Tracer, then collected the materials we needed.',
+    image: '',
+    imageAlt: ''
+  },
+  {
+    date: 'Nov 7, 2025',
+    title: 'Setup day',
+    text: 'We installed systems, ran the network cabling and made sure the computer labs, library and faculty center had internet.',
+    image: 'documentation/talisay-setup-day.jpg',
+    imageAlt: 'Computer Society members setting up a library computer beside a wall-mounted router'
+  },
+  {
+    date: 'Nov 8, 2025',
+    title: 'Thanks from the campus',
+    text: 'PUP Talisay thanked the team in a public post, and The Cloud Sentinel, the Computer Society publication, reported on the project.',
+    image: '',
+    imageAlt: ''
+  },
+  {
+    date: 'Nov 12, 2025',
+    title: 'CHED visit',
+    text: 'Assessors from the Commission on Higher Education visited the campus for its Certificate of Program Compliance. We asked the campus admins what the visitors thought, and the feedback was good.',
+    image: 'documentation/talisay-ched-visit.jpg',
+    imageAlt: 'CHED assessors and PUP Talisay staff in the campus library'
+  }
+];
+
+const talisayReferences = [
+  { title: 'PUP Sto. Tomas Computer Society assists in setting up PUP Talisay computer laboratories', source: 'PUP STC Computer Society', date: 'Nov 8, 2025', link: 'https://www.facebook.com/share/p/1JhS89Eufk/' },
+  { title: 'PUP Sto. Tomas ComSoc lends a hand in preparing PUP Talisay\'s computer labs', source: 'PUP Talisay Campus', date: 'Nov 8, 2025', link: 'https://www.facebook.com/share/p/1Fczmamw1H/' },
+  { title: 'CHED visitation for Certificate of Program Compliance', source: 'PUP Talisay Campus', date: 'Nov 13, 2025', link: 'https://www.facebook.com/share/p/1LSzjFMJbN/' }
 ];
 
 const leadership = [

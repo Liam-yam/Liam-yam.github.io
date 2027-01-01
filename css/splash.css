@@ -1,0 +1,258 @@
+html:has(.splash:not([hidden])) {
+  overflow: hidden;
+}
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: clip;
+  border: var(--frame-space) solid var(--frame-color);
+  background: var(--background);
+  cursor: pointer;
+  transition: border-color 0.4s 0.4s;
+}
+
+.splash.is-leaving {
+  border-color: transparent;
+  background: none;
+  pointer-events: none;
+}
+
+.splash-skip {
+  position: absolute;
+  right: clamp(16px, 3vw, 40px);
+  bottom: clamp(12px, 2.4vw, 32px);
+}
+
+.splash-half {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 50%;
+  background: var(--background);
+}
+
+.splash-half-top {
+  top: 0;
+  border-bottom: 4px solid var(--background);
+}
+
+.splash-half-bottom {
+  bottom: 0;
+  border-top: 4px solid var(--background);
+}
+
+.splash-seam {
+  position: absolute;
+  top: calc(50% - 2px);
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: var(--line);
+  transform: scaleX(0);
+}
+
+.splash-row {
+  --node: clamp(72px, 12vw, 136px);
+  --gap: clamp(5px, 1vw, 10px);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  width: min(820px, 84%);
+  height: var(--node);
+  translate: -50% -50%;
+}
+
+.splash-row,
+.splash-status {
+  transition: opacity 0.2s;
+}
+
+.splash-node {
+  position: relative;
+  flex: none;
+  width: var(--node);
+  height: var(--node);
+}
+
+.splash-node p {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  color: var(--ink);
+  font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: 600;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.splash-icon {
+  width: calc(100% * var(--ratio));
+  height: 100%;
+  margin-inline: auto;
+}
+
+.splash-face,
+.splash-face .drawing {
+  width: 100%;
+  height: 100%;
+}
+
+.splash-icon .line {
+  stroke-width: 4;
+}
+
+.splash-icon .fill {
+  opacity: 0;
+  animation: light-up 0.35s var(--lit) cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
+}
+
+.splash-face {
+  overflow: hidden;
+  border: 4px solid var(--line);
+  border-radius: 50%;
+  background: var(--background);
+  animation: face-pop 0.55s var(--lit) cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+}
+
+.splash-face .drawing .line {
+  stroke-width: 9;
+}
+
+.splash-link {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  margin-inline: var(--gap);
+  background: repeating-linear-gradient(90deg, var(--fill) 0 8px, transparent 8px 16px);
+}
+
+.splash-node:first-child + .splash-link {
+  --extra: calc(var(--node) * (1 - var(--ratio)) / 2);
+  flex-basis: var(--extra);
+  margin-left: calc(var(--gap) - var(--extra));
+}
+
+.splash-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--line);
+  transform-origin: left;
+  animation: grow 0.6s var(--start) cubic-bezier(0.4, 0, 0.3, 1) backwards;
+}
+
+.splash-link::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border: 4px solid var(--line);
+  border-radius: 50%;
+  background: var(--lens);
+  opacity: 0;
+  animation: send-packet 0.6s var(--start) cubic-bezier(0.4, 0, 0.3, 1);
+}
+
+.splash-status {
+  position: absolute;
+  top: calc(50% + clamp(110px, 15vw, 170px));
+  right: 0;
+  left: 0;
+  color: var(--ink);
+  font: 400 clamp(28px, 3.6vw, 42px) / 1.1 var(--serif);
+  text-align: center;
+}
+
+.splash-status::after {
+  content: ".";
+  color: var(--line);
+}
+
+.is-leaving .splash-row,
+.is-leaving .splash-status {
+  opacity: 0;
+}
+
+.is-leaving .splash-skip {
+  visibility: hidden;
+}
+
+.is-leaving .splash-seam {
+  animation: stretch-seam 0.3s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.is-leaving .splash-half-top {
+  animation: part-up 0.75s 0.3s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+.is-leaving .splash-half-bottom {
+  animation: part-down 0.75s 0.3s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+@keyframes light-up {
+  from {
+    opacity: 0;
+    transform: translate(-10px, -8px);
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes face-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes send-packet {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  to {
+    left: calc(100% - 18px);
+    opacity: 0;
+  }
+}
+
+@keyframes stretch-seam {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes part-up {
+  from {
+    border-color: var(--line);
+  }
+
+  to {
+    border-color: var(--line);
+    transform: translateY(-102%);
+  }
+}
+
+@keyframes part-down {
+  from {
+    border-color: var(--line);
+  }
+
+  to {
+    border-color: var(--line);
+    transform: translateY(102%);
+  }
+}

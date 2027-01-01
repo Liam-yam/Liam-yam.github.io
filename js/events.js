@@ -3,19 +3,22 @@ let openEventIndex = 0;
 
 function createEventCard(event, index) {
   const cover = event.photos[0];
-  return `
-    <button class="event-card" type="button" data-index="${index}" aria-haspopup="dialog">
-      <span class="event-photo"><img src="assets/images/${cover.image}" alt="${cover.alt}" loading="lazy" /></span>
-      <span>
-        <span class="event-name">${event.name}</span>
-        <span class="event-info">${event.date}</span>
-        <span class="event-info">${event.place}</span>
-        <span class="event-learned">${event.summary}</span>
-        <span class="event-highlight">${event.highlight}</span>
-        <span class="event-more">See the photos and story</span>
-      </span>
-    </button>
+  const content = `
+    <span class="event-photo"><img src="assets/images/${cover.image}" alt="${cover.alt}" loading="lazy" /></span>
+    <span>
+      <span class="event-name">${event.name}</span>
+      <span class="event-info">${event.date}</span>
+      <span class="event-info">${event.place}</span>
+      <span class="event-learned">${event.summary}</span>
+      <span class="event-highlight">${event.highlight}</span>
+      <span class="event-more">See the photos and story</span>
+    </span>
   `;
+
+  if (event.link) {
+    return `<a class="event-card" href="${event.link}">${content}</a>`;
+  }
+  return `<button class="event-card" type="button" data-index="${index}" aria-haspopup="dialog">${content}</button>`;
 }
 
 function createEventThumb(photo, index) {
@@ -70,10 +73,10 @@ function showEvent(index) {
 }
 
 function setUpEvents() {
-  fillList('#eventList', events, createEventCard);
+  fillList('#eventList', [...events, ...documentation], createEventCard);
   find('#eventActions').hidden = events.length < 2;
 
-  for (const card of document.querySelectorAll('.event-card')) {
+  for (const card of document.querySelectorAll('button.event-card')) {
     card.addEventListener('click', () => {
       eventDialog.showModal();
       showEvent(Number(card.dataset.index));
